@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block main %}
+<div class="frame page">
+  <div class="page-head"><h1>{{ t.manage }}</h1></div>
+  {% if saved %}<p class="notice" role="status">{{ t.saved }}</p>{% endif %}
+  {% if error or counts.errors or account.errors %}<p class="alert" role="alert">{{ t.error_form }}</p>{% endif %}
+  <div class="two-col">
+    <form method="post" class="panel stack">
+      {% csrf_token %}<input type="hidden" name="action" value="counters">
+      <h2>{{ t.counters }}</h2><p class="muted">{{ t.counter_help }}</p>
+      {% for field in counts %}{% include 'field.html' %}{% endfor %}
+      <button class="button gold self-start" type="submit">{{ t.save }}</button>
+    </form>
+    <form method="post" class="panel stack">
+      {% csrf_token %}<input type="hidden" name="action" value="create">
+      <h2>{{ t.add_account }}</h2><p class="muted">{{ t.account_help }}</p>
+      <p class="muted">{{ t.account_format }}</p>
+      {% for field in account %}
+      <div class="field{% if field.errors %} field-error{% endif %}">
+        {{ field.label_tag }}{{ field }}
+        {% if field.errors %}<p class="errorlist">{{ t.invalid }}</p>{% endif %}
+      </div>
+      {% endfor %}
+      <button class="button gold self-start" type="submit">{{ t.add_account }}</button>
+    </form>
+  </div>
+  <section class="panel member-list">
+    <h2>{{ t.accounts }}</h2>
+    <ul class="records">
+      {% for item in page %}
+      <li>
+        <span><strong>{{ item.username }}</strong> · {% if item.is_active %}{{ t.active }}{% else %}{{ t.inactive }}{% endif %}</span>
+        <form method="post">
+          {% csrf_token %}<input type="hidden" name="action" value="toggle">
+          <input type="hidden" name="account" value="{{ item.pk }}">
+          {% if item.is_active %}<input type="hidden" name="enabled" value="0"><button class="button ghost" type="submit">{{ t.disable }}</button>
+          {% else %}<input type="hidden" name="enabled" value="1"><button class="button ghost" type="submit">{{ t.enable }}</button>{% endif %}
+        </form>
+      </li>
+      {% endfor %}
+    </ul>
+    {% include 'pagination.html' %}
+  </section>
+</div>
+{% endblock %}

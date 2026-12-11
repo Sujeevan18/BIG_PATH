@@ -1,0 +1,91 @@
+[engineering]
+Engineering and technical professionals|பொறியியல் மற்றும் தொழில்நுட்ப வல்லுநர்கள்|ඉංජිනේරු හා තාක්ෂණික වෘත්තිකයන්
+civil-engineers|Civil Engineers|சிவில் பொறியியலாளர்கள்|සිවිල් ඉංජිනේරුවන්
+structural-engineers|Structural Engineers|கட்டமைப்புப் பொறியியலாளர்கள்|ව්‍යුහාත්මක ඉංජිනේරුවන්
+electrical-engineers|Electrical Engineers|மின்சாரப் பொறியியலாளர்கள்|විදුලි ඉංජිනේරුවන්
+mechanical-engineers|Mechanical Engineers|இயந்திரப் பொறியியலாளர்கள்|යාන්ත්‍රික ඉංජිනේරුවන්
+geotechnical-engineers|Geotechnical Engineers|புவித்தொழில்நுட்பப் பொறியியலாளர்கள்|භූතාක්ෂණික ඉංජිනේරුවන්
+environmental-engineers|Environmental Engineers|சுற்றுச்சூழல் பொறியியலாளர்கள்|පාරිසරික ඉංජිනේරුවන්
+architects|Architects|கட்டடக் கலைஞர்கள்|ගෘහ නිර්මාණ ශිල්පීන්
+quantity-surveyors|Quantity Surveyors|அளவுக் கணிப்பாளர்கள்|ප්‍රමාණ සමීක්ෂකයන්
+land-surveyors|Land Surveyors|நில அளவையாளர்கள்|ඉඩම් මිනින්දෝරුවන්
+draftsmen-and-cad-technicians|Draftsmen and CAD Technicians|வரைபடத் தயாரிப்பாளர்கள் மற்றும் CAD தொழில்நுட்பவியலாளர்கள்|සැලසුම් ශිල්පීන් සහ CAD කාර්මිකයන්
+bim-technicians|BIM Technicians|BIM தொழில்நுட்பவியலாளர்கள்|BIM කාර්මිකයන්
+mep-engineers|MEP Engineers|MEP பொறியியலாளர்கள்|MEP ඉංජිනේරුවන්
+planning-engineers|Planning Engineers|திட்டமிடல் பொறியியலாளர்கள்|සැලසුම් ඉංජිනේරුවන්
+quality-assurance-engineers|Quality Assurance Engineers|தர உறுதிப்பாட்டுப் பொறியியலாளர்கள்|තත්ත්ව සහතික ඉංජිනේරුවන්
+
+[technicians]
+Construction technicians|கட்டுமானத் தொழில்நுட்பவியலாளர்கள்|ඉදිකිරීම් කාර්මිකයන්
+civil-engineering-technicians|Civil Engineering Technicians|சிவில் பொறியியல் தொழில்நுட்பவியலாளர்கள்|සිවිල් ඉංජිනේරු කාර්මිකයන්
+electrical-technicians|Electrical Technicians|மின் தொழில்நுட்பவியலாளர்கள்|විදුලි කාර්මිකයන්
+mechanical-technicians|Mechanical Technicians|இயந்திரத் தொழில்நுட்பவியலாளர்கள்|යාන්ත්‍රික කාර්මිකයන්
+plumbing-technicians|Plumbing Technicians|குழாயமைப்புத் தொழில்நுட்பவியலாளர்கள்|ජලනල කාර්මිකයන්
+hvac-technicians|HVAC Technicians|HVAC தொழில்நுட்பவியலாளர்கள்|HVAC කාර්මිකයන්
+welding-technicians|Welding Technicians|வெல்டிங் தொழில்நுட்பவியலாளர்கள்|වෑල්ඩින් කාර්මිකයන්
+concrete-testing-technicians|Concrete Testing Technicians|கொங்கிறீற்றுப் பரிசோதனைத் தொழில்நுட்பவியலாளர்கள்|කොන්ක්‍රීට් පරීක්ෂණ කාර්මිකයන්
+soil-testing-technicians|Soil Testing Technicians|மண் பரிசோதனைத் தொழில்நுட்பவியலாளர்கள்|පස් පරීක්ෂණ කාර්මිකයන්
+laboratory-technicians|Laboratory Technicians|ஆய்வுகூடத் தொழில்நுட்பவியலாளர்கள்|රසායනාගාර කාර්මිකයන්
+survey-technicians|Survey Technicians|அளவீட்டுத் தொழில்நுட்பவியலாளர்கள்|මිනුම් කාර්මිකයන්
+fire-safety-technicians|Fire Safety Technicians|தீப் பாதுகாப்புத் தொழில்நுட்பவியலாளர்கள்|ගිනි ආරක්ෂණ කාර්මිකයන්
+building-maintenance-technicians|Building Maintenance Technicians|கட்டடப் பராமரிப்புத் தொழில்நுட்பவியலாளர்கள்|ගොඩනැගිලි නඩත්තු කාර්මිකයන්
+
+[skilled-trades]
+Skilled construction workers|திறன்மிக்க கட்டுமானத் தொழிலாளர்கள்|දක්ෂ ඉදිකිරීම් ශිල්පීන්
+masons|Masons|கொத்தனார்கள்|පෙදරේරුවන්
+carpenters|Carpenters|தச்சர்கள்|වඩු ශිල්පීන්
+electricians|Electricians|மின் பணியாளர்கள்|විදුලි ශිල්පීන්
+plumbers|Plumbers|குழாயமைப்புப் பணியாளர்கள்|ජලනල ශිල්පීන්
+welders|Welders|வெல்டிங் பணியாளர்கள்|වෑල්ඩින් ශිල්පීන්
+steel-fixers|Steel Fixers|இரும்புக் கம்பி பொருத்துபவர்கள்|වානේ කම්බි සවි කරන්නන්
+bar-benders|Bar Benders|இரும்புக் கம்பி வளைப்பவர்கள்|කම්බි නමන්නන්
+painters|Painters|வண்ணம் பூசுபவர்கள்|තීන්ත ආලේප කරන්නන්
+plasterers|Plasterers|பூச்சு வேலை செய்பவர்கள்|බදාම ශිල්පීන්
+tile-fixers|Tile Fixers|ஓடு பதிப்பவர்கள்|ටයිල් අතුරන්නන්
+roofers|Roofers|கூரை அமைப்பவர்கள்|වහල සකසන්නන්
+glass-and-aluminium-installers|Glass and Aluminium Installers|கண்ணாடி மற்றும் அலுமினியம் பொருத்துபவர்கள்|වීදුරු හා ඇලුමිනියම් සවි කරන්නන්
+ceiling-installers|Ceiling Installers|உட்கூரை பொருத்துபவர்கள்|සිවිලිම් සවි කරන්නන්
+scaffolders|Scaffolders|சாரக்கட்டு அமைப்பவர்கள்|පලංචි සකසන්නන්
+waterproofing-workers|Waterproofing Workers|நீர்ப்புகாத் தடுப்பு வேலை செய்பவர்கள்|ජල රෝධන ශිල්පීන්
+concrete-finishers|Concrete Finishers|கொங்கிறீற்று மேற்பரப்பைச் சீராக்குபவர்கள்|කොන්ක්‍රීට් මතුපිට නිමකරන්නන්
+
+[machinery]
+Machinery and equipment operators|இயந்திரம் மற்றும் உபகரண இயக்குநர்கள்|යන්ත්‍ර හා උපකරණ ක්‍රියාකරුවන්
+tower-crane-operators|Tower Crane Operators|கோபுரக் கிரேன் இயக்குநர்கள்|කුළුණු දොඹකර ක්‍රියාකරුවන්
+mobile-crane-operators|Mobile Crane Operators|நகரும் கிரேன் இயக்குநர்கள்|ජංගම දොඹකර ක්‍රියාකරුවන්
+excavator-operators|Excavator Operators|அகழ்வு இயந்திர இயக்குநர்கள்|කැණීම් යන්ත්‍ර ක්‍රියාකරුවන්
+bulldozer-operators|Bulldozer Operators|புல்டோசர் இயக்குநர்கள்|බුල්ඩෝසර් ක්‍රියාකරුවන්
+backhoe-loader-operators|Backhoe Loader Operators|பேக்ஹோ லோடர் இயக்குநர்கள்|බැකෝ ලෝඩර් ක්‍රියාකරුවන්
+forklift-operators|Forklift Operators|ஃபோர்க்லிஃப்ட் இயக்குநர்கள்|ෆෝක්ලිෆ්ට් ක්‍රියාකරුවන්
+road-roller-operators|Road Roller Operators|வீதி உருளை இயக்குநர்கள்|මාර්ග රෝලර් ක්‍රියාකරුවන්
+concrete-pump-operators|Concrete Pump Operators|கொங்கிறீற்றுப் பம்ப் இயக்குநர்கள்|කොන්ක්‍රීට් පොම්ප ක්‍රියාකරුවන්
+heavy-vehicle-drivers|Heavy Vehicle Drivers|கனரக வாகன ஓட்டுநர்கள்|බර වාහන රියදුරන්
+generator-operators|Generator Operators|மின்னாக்கி இயக்குநர்கள்|විදුලි ජනක යන්ත්‍ර ක්‍රියාකරුවන්
+
+[management]
+Construction management and administration|கட்டுமான முகாமைத்துவம் மற்றும் நிர்வாகம்|ඉදිකිරීම් කළමනාකරණය හා පරිපාලනය
+project-managers|Project Managers|திட்ட முகாமையாளர்கள்|ව්‍යාපෘති කළමනාකරුවන්
+construction-managers|Construction Managers|கட்டுமான முகாமையாளர்கள்|ඉදිකිරීම් කළමනාකරුවන්
+site-engineers|Site Engineers|தளப் பொறியியலாளர்கள்|වැඩබිම් ඉංජිනේරුවන්
+site-supervisors|Site Supervisors|தள மேற்பார்வையாளர்கள்|වැඩබිම් අධීක්ෂකවරුන්
+foremen|Foremen|பணிக்குழுத் தலைவர்கள்|වැඩ මූලිකයන්
+site-safety-officers|Site Safety Officers|தளப் பாதுகாப்பு அலுவலர்கள்|වැඩබිම් ආරක්ෂණ නිලධාරීන්
+health-and-safety-officers|Health and Safety Officers|சுகாதார மற்றும் பாதுகாப்பு அலுவலர்கள்|සෞඛ්‍ය හා ආරක්ෂණ නිලධාරීන්
+procurement-officers|Procurement Officers|கொள்வனவு அலுவலர்கள்|ප්‍රසම්පාදන නිලධාරීන්
+storekeepers|Storekeepers|களஞ்சியப் பொறுப்பாளர்கள்|ගබඩා භාරකරුවන්
+accounts-officers|Accounts Officers|கணக்கு அலுவலர்கள்|ගිණුම් නිලධාරීන්
+hr-officers|HR Officers|மனிதவள அலுவலர்கள்|මානව සම්පත් නිලධාරීන්
+contract-administrators|Contract Administrators|ஒப்பந்த நிர்வாகிகள்|කොන්ත්‍රාත් පරිපාලකයන්
+project-coordinators|Project Coordinators|திட்ட ஒருங்கிணைப்பாளர்கள்|ව්‍යාපෘති සම්බන්ධීකාරකයන්
+document-controllers|Document Controllers|ஆவணக் கட்டுப்பாட்டாளர்கள்|ලේඛන පාලකයන්
+
+[general-support]
+General construction support workers|பொதுக் கட்டுமான உதவிப் பணியாளர்கள்|සාමාන්‍ය ඉදිකිරීම් සහායක සේවකයන්
+general-labourers|General Labourers|பொதுத் தொழிலாளர்கள்|සාමාන්‍ය කම්කරුවන්
+helpers|Helpers|உதவியாளர்கள்|සහායකයන්
+material-handlers|Material Handlers|பொருட்களைக் கையாள்பவர்கள்|ද්‍රව්‍ය හසුරුවන්නන්
+concrete-workers|Concrete Workers|கொங்கிறீற்றுப் பணியாளர்கள்|කොන්ක්‍රීට් සේවකයන්
+demolition-workers|Demolition Workers|இடிப்புப் பணியாளர்கள்|කඩා ඉවත් කිරීමේ සේවකයන්
+cleaning-workers|Cleaning Workers|துப்புரவுப் பணியாளர்கள்|පිරිසිදු කිරීමේ සේවකයන්
+transport-assistants|Transport Assistants|போக்குவரத்து உதவியாளர்கள்|ප්‍රවාහන සහායකයන්
+site-security-officers|Site Security Officers|தளக் காவல் அலுவலர்கள்|වැඩබිම් මුර නිලධාරීන්

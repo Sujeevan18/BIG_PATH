@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block main %}
+<div class="frame page form-page">
+  <div class="page-head"><a class="crumb" href="{% url 'category' group.slug %}">← {{ group.label }}</a><h1>{{ record.full_name }}</h1><p>{{ record.city }} · {{ record.created|date:"Y-m-d" }}</p></div>
+  <article class="panel">
+    {% if has_photo %}<img class="applicant-photo" src="{% url 'application_photo' record.pk %}" alt="{{ t.photo }}">{% endif %}
+    <dl class="record-details">
+      {% for label, value in rows %}<div><dt>{{ label }}</dt><dd>{{ value }}</dd></div>{% endfor %}
+    </dl>
+    <p lang="{{ declaration_language }}">{{ declaration }}</p>
+  </article>
+</div>
+{% endblock %}

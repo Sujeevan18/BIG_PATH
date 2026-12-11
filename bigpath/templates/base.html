@@ -1,0 +1,49 @@
+{% load static %}<!doctype html>
+<html lang="{{ lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>{{ title|default:t.private }} · BIG PATH BUILDERS</title>
+  <link rel="icon" href="{% static 'logo.webp' %}">
+  <link rel="stylesheet" href="{% static 'site.css' %}">
+</head>
+<body>
+<a href="#main" class="skip">{{ t.skip }}</a>
+<header class="site-header">
+  <div class="frame header-inner">
+    <a href="{% url 'dashboard' %}" class="brand">
+      <img src="{% static 'logo.webp' %}" alt="" width="42" height="38">
+      <span>BIG PATH <small>BUILDERS</small></span>
+    </a>
+    {% if request.user.is_authenticated %}
+    <nav class="navigation" aria-label="{{ t.home }}">
+      <a href="{% url 'dashboard' %}"{% if request.resolver_match.url_name == 'dashboard' %} aria-current="page"{% endif %}>{{ t.home }}</a>
+      <a href="{% url 'dashboard' %}#services">{{ t.services }}</a>
+      <a href="{% url 'workforce' %}"{% if request.resolver_match.url_name == 'workforce' or request.resolver_match.url_name == 'category' %} aria-current="page"{% endif %}>{{ t.workforce }}</a>
+      <a href="{% url 'dashboard' %}#about">{{ t.about }}</a>
+      <a href="{% url 'dashboard' %}#contact">{{ t.contact }}</a>
+      {% if request.user.is_superuser %}<a href="{% url 'manage' %}"{% if request.resolver_match.url_name == 'manage' %} aria-current="page"{% endif %}>{{ t.manage }}</a>{% endif %}
+    </nav>
+    {% endif %}
+    <div class="header-tools">
+      <nav class="language" aria-label="{{ t.language }}">
+        {% for code, label, href in language_links %}
+        <a href="{{ href }}" lang="{{ code }}" hreflang="{{ code }}"{% if lang == code %} aria-current="true"{% endif %}>{{ label }}</a>
+        {% endfor %}
+      </nav>
+      {% if request.user.is_authenticated %}
+      <form method="post" action="{% url 'sign_out' %}">{% csrf_token %}<button class="signout" type="submit">{{ t.sign_out }}</button></form>
+      {% endif %}
+    </div>
+  </div>
+</header>
+<main id="main">{% block main %}{% endblock %}</main>
+<footer class="site-footer">
+  <div class="frame footer-inner">
+    <span>BIG PATH BUILDERS PRIVATE LIMITED</span>
+    {% if request.user.is_authenticated %}<a href="{% url 'password' %}">{{ t.change_password }}</a>{% else %}<span>{{ t.private }}</span>{% endif %}
+  </div>
+</footer>
+</body>
+</html>

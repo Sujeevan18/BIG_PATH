@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% load static %}
+{% block main %}
+<div class="frame page form-page">
+  <div class="page-head section-split">
+    <div><a class="crumb" href="{% url 'workforce' %}">← {{ t.workforce }}</a><h1>{{ t.apply }}</h1></div>
+    <a href="{% url 'media' 'form-reference' %}">{{ t.reference }} ↗</a>
+  </div>
+  <form method="post" enctype="multipart/form-data" class="stack">
+    {% csrf_token %}
+    {% if form.errors %}<p class="alert" role="alert">{{ t.error_form }}</p>{% endif %}
+    <fieldset class="panel">
+      <legend>{{ t.details }}</legend>
+      <div class="form-grid">
+        {% include 'field.html' with field=form.full_name %}{% include 'field.html' with field=form.city %}
+        {% include 'field.html' with field=form.email %}{% include 'field.html' with field=form.phone1 %}
+        {% include 'field.html' with field=form.phone2 %}{% include 'field.html' with field=form.photo %}
+        {% include 'field.html' with field=form.category %}{% include 'field.html' with field=form.role %}
+      </div>
+      <p class="muted">{{ t.photo_help }}</p>
+      {% include 'field.html' with field=form.address %}
+    </fieldset>
+    <fieldset class="panel">
+      <legend>{{ t.main_skills }}</legend>
+      {% for row in form.skill_rows %}
+      <div class="skill-row">
+        <span aria-hidden="true">{{ forloop.counter }}</span>
+        {% for field in row %}{% include 'field.html' %}{% endfor %}
+      </div>
+      {% endfor %}
+    </fieldset>
+    <fieldset class="panel">
+      <legend>{{ t.other_skills }}</legend>
+      {{ form.other_skills }}{{ form.other_skills.errors }}
+      <div class="form-grid">{% include 'field.html' with field=form.other %}{% include 'field.html' with field=form.qualifications %}</div>
+    </fieldset>
+    <fieldset class="panel">
+      <legend>{{ t.agreement }}</legend>
+      <div class="form-grid">
+        {% include 'field.html' with field=form.period_from %}{% include 'field.html' with field=form.period_to %}
+        {% include 'field.html' with field=form.period_total %}
+      </div>
+    </fieldset>
+    <fieldset class="panel">
+      <legend>{{ t.additional }}</legend>
+      <div class="form-grid">
+        {% include 'field.html' with field=form.previous %}{% include 'field.html' with field=form.years %}
+        {% include 'field.html' with field=form.licence %}{% include 'field.html' with field=form.licence_type %}
+      </div>
+      {% include 'field.html' with field=form.notes %}
+      <div class="checkbox-line">{{ form.declaration }}{{ form.declaration.label_tag }}</div>{{ form.declaration.errors }}
+      <div class="form-grid">{% include 'field.html' with field=form.signature %}{% include 'field.html' with field=form.signed_date %}</div>
+    </fieldset>
+    <button class="button gold self-start" type="submit">{{ t.submit }} ↗</button>
+  </form>
+</div>
+<script src="{% static 'application.js' %}" defer></script>
+{% endblock %}

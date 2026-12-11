@@ -1,0 +1,136 @@
+language|Language|மொழி|භාෂාව
+home|Overview|முகப்பு|දළ විශ්ලේෂණය
+services|Services|சேவைகள்|සේවා
+workforce|Workforce|பணியாளர்கள்|ශ්‍රම බලකාය
+about|About us|எம்மைப் பற்றி|අප ගැන
+contact|Contact|தொடர்பு|සම්බන්ධ වන්න
+sign_in|Sign in|உள்நுழைக|පිවිසෙන්න
+sign_out|Sign out|வெளியேறுக|ඉවත් වන්න
+private|Private workspace|தனிப்பட்ட பணித்தளம்|පෞද්ගලික වැඩ අවකාශය
+login_text|Use the account provided by your BIG PATH administrator.|BIG PATH நிர்வாகி வழங்கிய கணக்கைப் பயன்படுத்தவும்.|BIG PATH පරිපාලකයා ලබා දුන් ගිණුම භාවිත කරන්න.
+username|Username|பயனர் பெயர்|පරිශීලක නාමය
+password|Password|கடவுச்சொல்|මුරපදය
+error_login|Sign-in failed. Check your credentials or try again later.|உள்நுழைய முடியவில்லை. விவரங்களைச் சரிபார்க்கவும் அல்லது பின்னர் முயலவும்.|පිවිසිය නොහැක. තොරතුරු පරීක්ෂා කරන්න හෝ පසුව උත්සාහ කරන්න.
+error_csrf|This form expired. Reload the page and try again.|படிவம் காலாவதியானது. பக்கத்தை மீளேற்றி மீண்டும் முயலவும்.|පෝරමය කල් ඉකුත් වී ඇත. පිටුව නැවත පූරණය කර උත්සාහ කරන්න.
+not_found|Page unavailable|பக்கம் கிடைக்கவில்லை|පිටුව ලබා ගත නොහැක
+forbidden|You do not have access to this page.|இந்தப் பக்கத்தை அணுக உங்களுக்கு அனுமதி இல்லை.|මෙම පිටුවට පිවිසීමට ඔබට අවසර නැත.
+change_password|Change password|கடவுச்சொல்லை மாற்றுக|මුරපදය වෙනස් කරන්න
+change_intro|Choose a new password to continue. Use at least 15 characters.|தொடர குறைந்தது 15 எழுத்துகளுடன் புதிய கடவுச்சொல்லைத் தேர்வுசெய்யவும்.|ඉදිරියට යාමට අවම අක්ෂර 15ක නව මුරපදයක් තෝරන්න.
+old_password|Current password|தற்போதைய கடவுச்சொல்|වත්මන් මුරපදය
+new_password1|New password|புதிய கடவுச்சொல்|නව මුරපදය
+new_password2|Confirm new password|புதிய கடவுச்சொல்லை உறுதிப்படுத்துக|නව මුරපදය තහවුරු කරන්න
+error_password|Check the current password and choose a strong, matching new password.|தற்போதைய கடவுச்சொல்லைச் சரிபார்த்து, வலுவான புதிய கடவுச்சொல்லை இருமுறை உள்ளிடவும்.|වත්මන් මුරපදය පරීක්ෂා කර ශක්තිමත් නව මුරපදය දෙවරක් ඇතුළත් කරන්න.
+manage|Administration|நிர்வாகம்|පරිපාලනය
+hero1|Building trust.|நம்பிக்கையைக் கட்டுவோம்.|විශ්වාසය ගොඩනඟමු.
+hero2|Creating futures.|எதிர்காலத்தை உருவாக்குவோம்.|අනාගතය නිර්මාණය කරමු.
+hero_copy|Construction, professional engineering and skilled workforce development, starting in Jaffna.|யாழ்ப்பாணத்தில் தொடங்கும் கட்டுமானம், தொழில்முறை பொறியியல் மற்றும் திறன்மிக்க பணியாளர் மேம்பாடு.|යාපනයෙන් ආරම්භ වන ඉදිකිරීම්, වෘත්තීය ඉංජිනේරු සේවා සහ දක්ෂ ශ්‍රමික සංවර්ධනය.
+explore|Explore workforce|பணியாளர் பிரிவுகளைக் காண்க|ශ්‍රම බලකාය බලන්න
+service_link|View services|சேவைகளைக் காண்க|සේවා බලන්න
+at_glance|Big Path at a glance|BIG PATH ஒரு பார்வை|BIG PATH එක බැල්මකින්
+labour|Labour force|தொழிலாளர் படை|ශ්‍රමික බලකාය
+technician|Technician force|தொழில்நுட்பப் பணியாளர் படை|තාක්ෂණික බලකාය
+handover|Handed-over projects|ஒப்படைக்கப்பட்ட திட்டங்கள்|භාර දුන් ව්‍යාපෘති
+processing|Projects in progress|நடைபெறும் திட்டங்கள்|ක්‍රියාත්මක ව්‍යාපෘති
+unset|Pending update|புதுப்பிப்பு நிலுவையில்|යාවත්කාලීන කිරීම අපේක්ෂිතයි
+mission|Our mission|எமது பணி|අපගේ මෙහෙවර
+vision|Our vision|எமது தொலைநோக்கு|අපගේ දැක්ම
+commitment|Our commitment|எமது அர்ப்பணிப்பு|අපගේ කැපවීම
+quality|Quality|தரம்|ගුණාත්මකභාවය
+safety|Safety|பாதுகாப்பு|ආරක්ෂාව
+innovation|Innovation|புத்தாக்கம்|නවෝත්පාදනය
+dedication|Commitment|அர்ப்பணிப்பு|කැපවීම
+vision_head|A better future for every construction worker.|ஒவ்வொரு கட்டுமானத் தொழிலாளருக்கும் சிறந்த எதிர்காலம்.|සෑම ඉදිකිරීම් සේවකයෙකුටම යහපත් අනාගතයක්.
+vision_copy|We aim to connect workers, engineers, investors and communities to build a stronger construction industry in Sri Lanka.|இலங்கையில் வலுவான கட்டுமானத் துறையை உருவாக்க தொழிலாளர்கள், பொறியியலாளர்கள், முதலீட்டாளர்கள் மற்றும் சமூகங்களை இணைப்பதே எமது நோக்கம்.|ශ්‍රී ලංකාවේ ඉදිකිරීම් ක්ෂේත්‍රය ශක්තිමත් කිරීමට සේවකයන්, ඉංජිනේරුවන්, ආයෝජකයන් හා ප්‍රජාවන් සම්බන්ධ කිරීම අපගේ අරමුණයි.
+location|Location|இடம்|ස්ථානය
+address_line|AB21 Point Pedro–Jaffna Road, Jaffna, Sri Lanka|AB21 பருத்தித்துறை–யாழ்ப்பாணம் வீதி, யாழ்ப்பாணம், இலங்கை|AB21 පේදුරුතුඩුව–යාපනය මාර්ගය, යාපනය, ශ්‍රී ලංකාව
+office_phone|Office|அலுவலகம்|කාර්යාලය
+labour_phone|Labour applications|தொழிலாளர் விண்ணப்பங்கள்|ශ්‍රමික අයදුම්පත්
+email_pending|Email pending confirmation|மின்னஞ்சல் உறுதிப்படுத்தல் நிலுவையில்|විද්‍යුත් තැපෑල තහවුරු කිරීමට ඇත
+build_together|Let's build together|ஒன்றிணைந்து கட்டுவோம்|එක්ව ගොඩනඟමු
+contact_copy|Have a project or investment opportunity? Contact our team.|திட்டமோ முதலீட்டு வாய்ப்போ உள்ளதா? எமது குழுவைத் தொடர்புகொள்ளுங்கள்.|ව්‍යාපෘතියක් හෝ ආයෝජන අවස්ථාවක් තිබේද? අපගේ කණ්ඩායම අමතන්න.
+construction|Building construction|கட்டட நிர்மாணம்|ගොඩනැගිලි ඉදිකිරීම්
+construction_desc|Residential, commercial and institutional projects.|குடியிருப்பு, வர்த்தக மற்றும் நிறுவனக் கட்டடத் திட்டங்கள்.|නේවාසික, වාණිජ හා ආයතනික ව්‍යාපෘති.
+civil|Civil engineering|சிவில் பொறியியல்|සිවිල් ඉංජිනේරු සේවා
+civil_desc|Engineering coordination, planning and construction supervision.|பொறியியல் ஒருங்கிணைப்பு, திட்டமிடல் மற்றும் கட்டுமான மேற்பார்வை.|ඉංජිනේරු සම්බන්ධීකරණය, සැලසුම් කිරීම හා ඉදිකිරීම් අධීක්ෂණය.
+training|Skilled worker training|திறன் பயிற்சி|ශ්‍රමික කුසලතා පුහුණුව
+training_desc|A planned programme to develop skills and improve employment opportunities.|திறன்களை மேம்படுத்தி வேலைவாய்ப்புகளை அதிகரிக்கத் திட்டமிடப்பட்ட பயிற்சி.|කුසලතා හා රැකියා අවස්ථා වැඩිදියුණු කිරීමට සැලසුම් කළ පුහුණුව.
+design|Design & build|வடிவமைப்பும் கட்டுமானமும்|සැලසුම් හා ඉදිකිරීම්
+interiors|Interiors|உள்ளக வடிவமைப்பு|අභ්‍යන්තර සැලසුම්
+project_management|Project management|திட்ட முகாமைத்துவம்|ව්‍යාපෘති කළමනාකරණය
+development|Worker development|பணியாளர் மேம்பாடு|ශ්‍රමික සංවර්ධනය
+roles|Roles|பணிகள்|වෘත්තීන්
+role|Role|பணி|වෘත්තිය
+category|Worker category|பணியாளர் பிரிவு|ශ්‍රමික කාණ්ඩය
+category_intro|Browse the six departments and their construction roles.|ஆறு பிரிவுகளையும் அவற்றின் கட்டுமானப் பணிகளையும் பார்வையிடுங்கள்.|අංශ හය සහ ඒවායේ ඉදිකිරීම් වෘත්තීන් බලන්න.
+apply|Labour application|தொழிலாளர் விண்ணப்பம்|ශ්‍රමික අයදුම්පත
+apply_action|Start application|விண்ணப்பத்தைத் தொடங்குக|අයදුම් කිරීම අරඹන්න
+applications|Applications|விண்ணப்பங்கள்|අයදුම්පත්
+own_applications|Your applications|உங்கள் விண்ணப்பங்கள்|ඔබේ අයදුම්පත්
+empty_records|No applications yet.|இதுவரை விண்ணப்பங்கள் இல்லை.|තවම අයදුම්පත් නැත.
+details|Personal details|தனிப்பட்ட விவரங்கள்|පෞද්ගලික විස්තර
+full_name|Full name|முழுப் பெயர்|සම්පූර්ණ නම
+address|Address|முகவரி|ලිපිනය
+city|City|நகரம்|නගරය
+email|Email address|மின்னஞ்சல் முகவரி|විද්‍යුත් තැපැල් ලිපිනය
+phone1|Contact number 1|தொடர்பு எண் 1|දුරකථන අංකය 1
+phone2|Contact number 2|தொடர்பு எண் 2|දුරකථන අංකය 2
+photo|Applicant photo|விண்ணப்பதாரரின் புகைப்படம்|අයදුම්කරුගේ ඡායාරූපය
+photo_help|Optional JPEG, PNG or WebP, up to 2 MB.|விருப்பத்தேர்வு. JPEG, PNG அல்லது WebP, அதிகபட்சம் 2 MB.|විකල්පයි. JPEG, PNG හෝ WebP, උපරිම 2 MB.
+main_skills|Main skills|முக்கிய திறன்கள்|ප්‍රධාන කුසලතා
+skill|Skill or work|திறன் அல்லது பணி|කුසලතාව හෝ වැඩ
+experience|Experience period|அனுபவக் காலம்|පළපුරුදු කාලය
+remarks|Remarks|குறிப்புகள்|සටහන්
+other_skills|Other skills|பிற திறன்கள்|වෙනත් කුසලතා
+masonry|Masonry (brick or block)|கொத்து வேலை (செங்கல் அல்லது கட்டை)|පෙදරේරු වැඩ (ගඩොල් හෝ බ්ලොක්)
+plastering|Plastering|பூச்சு வேலை|බදාම වැඩ
+painting|Painting|வண்ணம் பூசுதல்|තීන්ත ආලේප කිරීම
+carpentry|Carpentry (woodwork)|தச்சு வேலை|වඩු වැඩ
+welding|Welding|வெல்டிங்|වෑල්ඩින්
+steel_fixing|Steel fixing|இரும்புக் கம்பி பொருத்துதல்|වානේ කම්බි සවි කිරීම
+plumbing|Plumbing|குழாயமைப்பு|ජලනල වැඩ
+electrical|Electrical work|மின் வேலை|විදුලි වැඩ
+tiling|Tile fixing|ஓடு பதித்தல்|ටයිල් ඇල්ලීම
+roofing|Roofing|கூரை அமைத்தல்|වහල සැකසීම
+machine_operation|Machine operation|இயந்திர இயக்கம்|යන්ත්‍ර ක්‍රියාත්මක කිරීම
+other|Other (please specify)|பிற (குறிப்பிடவும்)|වෙනත් (සඳහන් කරන්න)
+qualifications|Additional skills or qualifications|கூடுதல் திறன்கள் அல்லது தகுதிகள்|අමතර කුසලතා හෝ සුදුසුකම්
+agreement|Agreement period|ஒப்பந்தக் காலம்|ගිවිසුම් කාලය
+period_from|From|தொடக்கம்|සිට
+period_to|To|முடிவு|දක්වා
+period_total|Total period|மொத்தக் காலம்|මුළු කාලය
+additional|Additional details|மேலதிக விவரங்கள்|අමතර විස්තර
+previous|Do you have related work experience?|தொடர்புடைய பணி அனுபவம் உள்ளதா?|අදාළ රැකියා පළපුරුද්ද තිබේද?
+years|Years of related experience|தொடர்புடைய பணி அனுபவ ஆண்டுகள்|අදාළ පළපුරුදු වසර
+licence|Do you have a valid driving licence?|செல்லுபடியாகும் ஓட்டுநர் உரிமம் உள்ளதா?|වලංගු රියදුරු බලපත්‍රයක් තිබේද?
+licence_type|Driving licence type|ஓட்டுநர் உரிம வகை|රියදුරු බලපත්‍ර වර්ගය
+notes|Special notes (health or other, optional)|சிறப்புக் குறிப்புகள் (உடல்நலம் அல்லது பிற, விருப்பத்தேர்வு)|විශේෂ සටහන් (සෞඛ්‍ය හෝ වෙනත්, විකල්පයි)
+declaration|I declare that the information is true and correct to the best of my knowledge. I agree to follow the company rules and terms during the agreement period.|எனக்குத் தெரிந்தவரை வழங்கிய தகவல்கள் உண்மையும் சரியானவையும் என உறுதியளிக்கிறேன். ஒப்பந்தக் காலத்தில் நிறுவன விதிகளையும் நிபந்தனைகளையும் பின்பற்ற ஒப்புக்கொள்கிறேன்.|මා දන්නා පරිදි ලබා දුන් තොරතුරු සත්‍ය හා නිවැරදි බව ප්‍රකාශ කරමි. ගිවිසුම් කාලය තුළ සමාගමේ නීති හා කොන්දේසි පිළිපැදීමට එකඟ වෙමි.
+signature|Applicant signature (type your full name)|விண்ணப்பதாரர் கையொப்பம் (முழுப் பெயரைத் தட்டச்சு செய்யவும்)|අයදුම්කරුගේ අත්සන (සම්පූර්ණ නම ටයිප් කරන්න)
+signed_date|Date signed|கையொப்பத் திகதி|අත්සන් කළ දිනය
+submit|Submit application|விண்ணப்பத்தைச் சமர்ப்பிக்கவும்|අයදුම්පත යොමු කරන්න
+reference|View original paper form|அசல் காகிதப் படிவத்தைக் காண்க|මුල් කඩදාසි පෝරමය බලන්න
+yes|Yes|ஆம்|ඔව්
+no|No|இல்லை|නැත
+choose|Select an option|ஒரு விருப்பத்தைத் தேர்ந்தெடுக்கவும்|විකල්පයක් තෝරන්න
+saved|Saved successfully.|வெற்றிகரமாகச் சேமிக்கப்பட்டது.|සාර්ථකව සුරකින ලදී.
+error_form|Review the highlighted fields and submit again.|குறிக்கப்பட்ட புலங்களைச் சரிபார்த்து மீண்டும் சமர்ப்பிக்கவும்.|සලකුණු කළ ක්ෂේත්‍ර පරීක්ෂා කර නැවත යොමු කරන්න.
+invalid|Enter a valid value.|செல்லுபடியாகும் மதிப்பை உள்ளிடவும்.|වලංගු අගයක් ඇතුළත් කරන්න.
+required|This field is required.|இந்தப் புலம் கட்டாயம்.|මෙම ක්ෂේත්‍රය අවශ්‍යයි.
+date_range|End date must be on or after the start date.|முடிவுத் திகதி தொடக்கத் திகதிக்கு முன் இருக்கக்கூடாது.|අවසන් දිනය ආරම්භක දිනය හෝ ඊට පසු විය යුතුය.
+error_role|Select a role from the chosen category.|தேர்ந்தெடுத்த பிரிவிலிருந்து ஒரு பணியைத் தேர்ந்தெடுக்கவும்.|තෝරාගත් කාණ්ඩයෙන් වෘත්තියක් තෝරන්න.
+counters|Dashboard counters|முகப்புப் பக்க எண்ணிக்கைகள்|පුවරුවේ ගණන්
+counter_help|Leave a count blank if it is awaiting confirmation.|உறுதிப்படுத்தப்படாத எண்ணிக்கையை வெறுமையாக விடவும்.|තහවුරු නොකළ ගණන හිස්ව තබන්න.
+save|Save changes|மாற்றங்களைச் சேமிக்கவும்|වෙනස්කම් සුරකින්න
+accounts|Member accounts|உறுப்பினர் கணக்குகள்|සාමාජික ගිණුම්
+add_account|Create member|உறுப்பினரை உருவாக்குக|සාමාජිකයා එක් කරන්න
+temporary_password|Temporary password|தற்காலிக கடவுச்சொல்|තාවකාලික මුරපදය
+account_help|Share the temporary password privately. The member changes it at first sign-in.|தற்காலிக கடவுச்சொல்லைத் தனிப்பட்ட முறையில் பகிரவும். முதல் உள்நுழைவில் உறுப்பினர் அதை மாற்ற வேண்டும்.|තාවකාලික මුරපදය පෞද්ගලිකව බෙදා ගන්න. පළමු පිවිසුමේදී සාමාජිකයා එය වෙනස් කරයි.
+enable|Enable access|அணுகலை வழங்குக|ප්‍රවේශය සක්‍රිය කරන්න
+disable|Disable access|அணுகலை நிறுத்துக|ප්‍රවේශය අක්‍රිය කරන්න
+active|Active|செயலில்|සක්‍රියයි
+inactive|Disabled|முடக்கப்பட்டது|අක්‍රියයි
+previous_page|Previous page|முந்தைய பக்கம்|පෙර පිටුව
+next_page|Next page|அடுத்த பக்கம்|ඊළඟ පිටුව
+skip|Skip to content|உள்ளடக்கத்திற்குச் செல்க|අන්තර්ගතයට යන්න
+too_large|The request is too large.|கோரிக்கையின் அளவு மிகப் பெரியது.|ඉල්ලීම විශාල වැඩියි.
+account_format|Use a unique lowercase username and a temporary password of at least 15 characters.|தனித்துவமான சிற்றெழுத்துப் பயனர் பெயரையும் குறைந்தது 15 எழுத்துகளுள்ள தற்காலிக கடவுச்சொல்லையும் பயன்படுத்தவும்.|කුඩා අකුරුවලින් අනන්‍ය පරිශීලක නාමයක් සහ අවම අක්ෂර 15ක තාවකාලික මුරපදයක් භාවිත කරන්න.

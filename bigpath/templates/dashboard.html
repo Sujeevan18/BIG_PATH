@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block main %}
+<section class="hero">
+  <img class="hero-image" src="{% url 'media' 'office' %}" alt="" width="1420" height="1065" fetchpriority="high">
+  <div class="frame hero-inner">
+    <p class="eyebrow eyebrow-line">BIG PATH BUILDERS PRIVATE LIMITED</p>
+    <h1>{{ t.hero1 }}<br><em>{{ t.hero2 }}</em></h1>
+    <p class="hero-copy">{{ t.hero_copy }}</p>
+    <div class="actions">
+      <a class="button gold" href="{% url 'workforce' %}">{{ t.explore }} <span aria-hidden="true">↗</span></a>
+      <a class="button ghost" href="#services">{{ t.service_link }}</a>
+    </div>
+  </div>
+</section>
+<div class="frame">
+  <section class="section metrics" aria-labelledby="metrics-title">
+    <div class="section-head"><h2 id="metrics-title">{{ t.at_glance }}</h2></div>
+    <div class="metric-grid">
+      {% for item in metrics %}
+      <article class="metric">
+        <img src="{% url 'media' item.image %}" alt="" loading="lazy">
+        <div class="metric-text">
+          {% if item.value is None %}<span class="count muted" aria-hidden="true">—</span><span class="visually-hidden">{{ t.unset }}</span>
+          {% else %}<span class="count">{{ item.value }}</span>{% endif %}
+          <h3>{{ item.label }}</h3>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+  <section class="section bordered" id="services">
+    <div class="section-head"><h2>{{ t.services }}</h2></div>
+    <div class="card-grid">
+      {% for item in services %}
+      <article class="card">
+        <img src="{% url 'media' item.image %}" alt="" loading="lazy">
+        <div class="card-body"><h3>{{ item.label }}</h3><p>{{ item.description }}</p></div>
+      </article>
+      {% endfor %}
+    </div>
+    <ul class="tags">
+      <li>{{ t.design }}</li><li>{{ t.interiors }}</li><li>{{ t.project_management }}</li><li>{{ t.development }}</li>
+    </ul>
+  </section>
+  <section class="section bordered" aria-labelledby="workforce-title">
+    <div class="section-head section-split"><h2 id="workforce-title">{{ t.workforce }}</h2><a href="{% url 'workforce' %}">{{ t.explore }} ↗</a></div>
+    {% include "category_cards.html" %}
+  </section>
+  <section class="section bordered about" id="about">
+    <div>
+      <p class="eyebrow">{{ t.about }}</p>
+      <h2>{{ company.headline }}</h2>
+      {% for text in company.about %}<p>{{ text }}</p>{% endfor %}
+      <p>{{ company.reach }}</p>
+    </div>
+    <img src="{% url 'media' 'identity' %}" alt="" loading="lazy" width="840" height="260">
+  </section>
+  <section class="section bordered principles">
+    <article><p class="eyebrow">{{ t.mission }}</p>{% for text in company.mission %}<p>{{ text }}</p>{% endfor %}</article>
+    <article><p class="eyebrow">{{ t.vision }}</p><h3>{{ t.vision_head }}</h3><p>{{ t.vision_copy }}</p></article>
+    <article><p class="eyebrow">{{ t.commitment }}</p>{% for text in company.commitment %}<p>{{ text }}</p>{% endfor %}</article>
+  </section>
+  <ul class="values">
+    {% for key, label in values %}<li><img src="{% url 'media' key %}" alt="" width="37" height="36" loading="lazy">{{ label }}</li>{% endfor %}
+  </ul>
+  <section class="section bordered message">
+    <h2>{{ company.message_title }}</h2>
+    <p>{{ company.message }}</p>
+    {% for text in company.closing %}<p>{{ text }}</p>{% endfor %}
+  </section>
+  <section class="section contact" id="contact">
+    <div><p class="eyebrow">{{ t.contact }}</p><h2>{{ t.build_together }}</h2><p>{{ t.contact_copy }}</p></div>
+    <dl>
+      <dt>{{ t.office_phone }}</dt><dd><a href="tel:+94777482728">+94 77 748 2728</a></dd>
+      <dt>{{ t.labour_phone }}</dt><dd><a href="tel:+94771775203">+94 77 177 5203</a></dd>
+      <dt>{{ t.location }}</dt><dd>{{ t.address_line }}</dd>
+      <dt>{{ t.email }}</dt><dd>{{ t.email_pending }}</dd>
+    </dl>
+  </section>
+</div>
+{% endblock %}

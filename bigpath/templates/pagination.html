@@ -1,0 +1,7 @@
+{% if page.has_other_pages %}
+<div class="actions pagination">
+  {% if page.has_previous %}<a href="?page={{ page.previous_page_number }}">{{ t.previous_page }}</a>{% endif %}
+  <span>{{ page.number }} / {{ page.paginator.num_pages }}</span>
+  {% if page.has_next %}<a href="?page={{ page.next_page_number }}">{{ t.next_page }}</a>{% endif %}
+</div>
+{% endif %}

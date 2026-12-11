@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block main %}
+<div class="frame page">
+  <div class="page-head section-split">
+    <div><h1>{{ t.workforce }}</h1><p>{{ t.category_intro }}</p></div>
+    <a class="button gold" href="{% url 'apply' %}">{{ t.apply }}</a>
+  </div>
+  {% include "category_cards.html" %}
+</div>
+{% endblock %}
