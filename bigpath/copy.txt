@@ -15,7 +15,7 @@ error_csrf|This form expired. Reload the page and try again.|படிவம் 
 not_found|Page unavailable|பக்கம் கிடைக்கவில்லை|පිටුව ලබා ගත නොහැක
 forbidden|You do not have access to this page.|இந்தப் பக்கத்தை அணுக உங்களுக்கு அனுமதி இல்லை.|මෙම පිටුවට පිවිසීමට ඔබට අවසර නැත.
 change_password|Change password|கடவுச்சொல்லை மாற்றுக|මුරපදය වෙනස් කරන්න
-change_intro|Choose a new password to continue. Use at least 15 characters.|தொடர குறைந்தது 15 எழுத்துகளுடன் புதிய கடவுச்சொல்லைத் தேர்வுசெய்யவும்.|ඉදිරියට යාමට අවම අක්ෂර 15ක නව මුරපදයක් තෝරන්න.
+change_intro|Choose a new password to continue. Use at least 8 characters.|தொடர குறைந்தது 8 எழுத்துகளுடன் புதிய கடவுச்சொல்லைத் தேர்வுசெய்யவும்.|ඉදිරියට යාමට අවම අක්ෂර 8ක නව මුරපදයක් තෝරන්න.
 old_password|Current password|தற்போதைய கடவுச்சொல்|වත්මන් මුරපදය
 new_password1|New password|புதிய கடவுச்சொல்|නව මුරපදය
 new_password2|Confirm new password|புதிய கடவுச்சொல்லை உறுதிப்படுத்துக|නව මුරපදය තහවුරු කරන්න
@@ -133,12 +133,12 @@ previous_page|Previous page|முந்தைய பக்கம்|පෙර �
 next_page|Next page|அடுத்த பக்கம்|ඊළඟ පිටුව
 skip|Skip to content|உள்ளடக்கத்திற்குச் செல்க|අන්තර්ගතයට යන්න
 too_large|The request is too large.|கோரிக்கையின் அளவு மிகப் பெரியது.|ඉල්ලීම විශාල වැඩියි.
-account_format|Use a unique lowercase username and a temporary password of at least 15 characters.|தனித்துவமான சிற்றெழுத்துப் பயனர் பெயரையும் குறைந்தது 15 எழுத்துகளுள்ள தற்காலிக கடவுச்சொல்லையும் பயன்படுத்தவும்.|කුඩා අකුරුවලින් අනන්‍ය පරිශීලක නාමයක් සහ අවම අක්ෂර 15ක තාවකාලික මුරපදයක් භාවිත කරන්න.
+account_format|Use a unique lowercase username and a temporary password of at least 8 characters.|தனித்துவமான சிற்றெழுத்துப் பயனர் பெயரையும் குறைந்தது 8 எழுத்துகளுள்ள தற்காலிக கடவுச்சொல்லையும் பயன்படுத்தவும்.|කුඩා අකුරුවලින් අනන්‍ය පරිශීලක නාමයක් සහ අවම අක්ෂර 8ක තාවකාලික මුරපදයක් භාවිත කරන්න.
 forgot_password|Forgot password?|கடவுச்சொல்லை மறந்துவிட்டீர்களா?|මුරපදය අමතකද?
 recovery_email_intro|Enter the email address registered to your account. If it matches an active account, we will send a one-time code.|உங்கள் கணக்குடன் பதிவு செய்யப்பட்ட மின்னஞ்சல் முகவரியை உள்ளிடுங்கள். செயலில் உள்ள கணக்குடன் பொருந்தினால், ஒருமுறை பயன்படுத்தும் குறியீட்டை அனுப்புவோம்.|ඔබගේ ගිණුමට ලියාපදිංචි ඊමේල් ලිපිනය ඇතුළත් කරන්න. සක්‍රිය ගිණුමකට ගැළපේ නම්, එක්වරක් භාවිත කළ හැකි කේතයක් එවන්නෙමු.
 recovery_generic|If the address matches an active account, a code has been sent. Check your inbox and spam folder. Codes expire after 10 minutes.|செயலில் உள்ள கணக்குடன் இந்த முகவரி பொருந்தினால், குறியீடு அனுப்பப்பட்டுள்ளது. உங்கள் இன்பாக்ஸ் மற்றும் ஸ்பேம் கோப்புறையைப் பார்க்கவும். குறியீடு 10 நிமிடங்களில் காலாவதியாகும்.|මෙම ලිපිනය සක්‍රිය ගිණුමකට ගැළපේ නම්, කේතයක් යවා ඇත. ඔබගේ එන ලිපි සහ ස්පෑම් ෆෝල්ඩරය පරීක්ෂා කරන්න. කේතය විනාඩි 10කින් කල් ඉකුත් වේ.
 recovery_code|Eight-digit recovery code|எட்டு இலக்க மீட்புக் குறியீடு|අංක අටක ප්‍රතිසාධන කේතය
-recovery_code_intro|Enter the code from your email and choose a new password of at least 15 characters.|மின்னஞ்சலில் உள்ள குறியீட்டை உள்ளிட்டு, குறைந்தது 15 எழுத்துகள் கொண்ட புதிய கடவுச்சொல்லைத் தேர்ந்தெடுக்கவும்.|ඔබට ඊමේල් කළ කේතය ඇතුළත් කර, අවම අක්ෂර 15ක නව මුරපදයක් තෝරන්න.
+recovery_code_intro|Enter the code from your email and choose a new password of at least 8 characters.|மின்னஞ்சலில் உள்ள குறியீட்டை உள்ளிட்டு, குறைந்தது 8 எழுத்துகள் கொண்ட புதிய கடவுச்சொல்லைத் தேர்ந்தெடுக்கவும்.|ඔබට ඊමේල් කළ කේතය ඇතුළත් කර, අවම අක්ෂර 8ක නව මුරපදයක් තෝරන්න.
 reset_password|Reset password|கடவுச்சொல்லை மீட்டமைக்கவும்|මුරපදය යළි සකසන්න
 resend_code|Request another code|மற்றொரு குறியீட்டைக் கோருங்கள்|තවත් කේතයක් ඉල්ලන්න
 invalid_reset_code|The code is invalid or expired. Request another code and try again.|குறியீடு தவறானது அல்லது காலாவதியானது. மற்றொரு குறியீட்டைக் கோரி மீண்டும் முயற்சிக்கவும்.|කේතය වැරදියි හෝ කල් ඉකුත් වී ඇත. තවත් කේතයක් ඉල්ලා නැවත උත්සාහ කරන්න.

@@ -29,7 +29,7 @@ python manage.py createsuperuser
 python manage.py runserver 127.0.0.1:8000
 ```
 
-Open [http://127.0.0.1:8000/](http://127.0.0.1:8000/) and sign in with the administrator account you just created. The command prompts for your password privately. Use a unique password of at least 15 characters. The archive starts with an empty database created by migrations.
+Open [http://127.0.0.1:8000/](http://127.0.0.1:8000/) and sign in with the administrator account you just created. The command prompts for your password privately. Use a unique password of at least 8 characters. The archive starts with an empty database created by migrations.
 
 ## 2. Configure the portal
 

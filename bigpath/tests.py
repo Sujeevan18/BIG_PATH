@@ -2,6 +2,8 @@ import io
 import re
 
 from django.contrib.auth import get_user_model
+from django.contrib.auth.password_validation import validate_password
+from django.core.exceptions import ValidationError
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.core import mail
 from django.test import Client, TestCase, override_settings
@@ -40,6 +42,11 @@ class PortalTests(TestCase):
         self.assertEqual(client.get("/")["Content-Language"], "ta")
         self.assertEqual(client.get("/manage/").status_code, 403)
         self.assertEqual(client.get("/sign-out/").status_code, 405)
+
+    def test_password_minimum_is_eight_characters(self):
+        with self.assertRaises(ValidationError):
+            validate_password("A7!q2Zp", self.member)
+        validate_password("A7!q2Zp9", self.member)
 
     def test_admin_can_provision_revoke_and_set_counters(self):
         self.client.force_login(self.admin)
