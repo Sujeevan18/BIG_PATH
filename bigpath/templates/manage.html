@@ -3,7 +3,7 @@
 <div class="frame page">
   <div class="page-head"><h1>{{ t.manage }}</h1></div>
   {% if saved %}<p class="notice" role="status">{{ t.saved }}</p>{% endif %}
-  {% if error or counts.errors or account.errors %}<p class="alert" role="alert">{{ t.error_form }}</p>{% endif %}
+  {% if error or counts.errors or account.errors or self_email_form.errors %}<p class="alert" role="alert">{{ t.error_form }}</p>{% endif %}
   <div class="two-col">
     <form method="post" class="panel stack">
       {% csrf_token %}<input type="hidden" name="action" value="counters">
@@ -15,6 +15,7 @@
       {% csrf_token %}<input type="hidden" name="action" value="create">
       <h2>{{ t.add_account }}</h2><p class="muted">{{ t.account_help }}</p>
       <p class="muted">{{ t.account_format }}</p>
+      <p class="muted">{{ t.recovery_email_help }}</p>
       {% for field in account %}
       <div class="field{% if field.errors %} field-error{% endif %}">
         {{ field.label_tag }}{{ field }}
@@ -24,12 +25,24 @@
       <button class="button gold self-start" type="submit">{{ t.add_account }}</button>
     </form>
   </div>
+  <form method="post" class="panel stack">
+    {% csrf_token %}<input type="hidden" name="action" value="self_email">
+    <h2>{{ t.recovery_email }}</h2><p class="muted">{{ t.recovery_email_help }}</p>
+    {% for field in self_email_form %}{% include 'field.html' %}{% endfor %}
+    <button class="button ghost self-start" type="submit">{{ t.save }}</button>
+  </form>
   <section class="panel member-list">
     <h2>{{ t.accounts }}</h2>
     <ul class="records">
       {% for item in page %}
       <li>
         <span><strong>{{ item.username }}</strong> · {% if item.is_active %}{{ t.active }}{% else %}{{ t.inactive }}{% endif %}</span>
+        <form method="post" class="stack">
+          {% csrf_token %}<input type="hidden" name="action" value="member_email">
+          <input type="hidden" name="account" value="{{ item.pk }}">
+          <label>{{ t.email }}<input type="email" name="email" value="{{ item.email }}" maxlength="254" required></label>
+          <button class="button ghost" type="submit">{{ t.update_email }}</button>
+        </form>
         <form method="post">
           {% csrf_token %}<input type="hidden" name="action" value="toggle">
           <input type="hidden" name="account" value="{{ item.pk }}">

@@ -1,6 +1,7 @@
 import io
 
 from django import forms
+from django.contrib.auth import get_user_model
 from django.contrib.auth.forms import UserCreationForm
 from django.core.exceptions import ValidationError
 from django.core.validators import MaxLengthValidator
@@ -12,6 +13,11 @@ DATE = forms.DateInput(attrs={"type": "date"}, format="%Y-%m-%d")
 
 
 class MemberForm(UserCreationForm):
+    email = forms.EmailField(max_length=254)
+
+    class Meta(UserCreationForm.Meta):
+        fields = ("username", "email")
+
     username = forms.RegexField(
         regex=r"^[a-z0-9][a-z0-9_.-]{2,59}$", max_length=60,
         widget=forms.TextInput(attrs={"autocomplete": "off", "autocapitalize": "off"}),
@@ -23,6 +29,34 @@ class MemberForm(UserCreationForm):
             field = self.fields[key]
             field.validators.append(MaxLengthValidator(256))
             field.widget.attrs["maxlength"] = 256
+
+    def clean_email(self):
+        email = self.cleaned_data["email"].strip().casefold()
+        if get_user_model().objects.filter(email__iexact=email).exists():
+            raise ValidationError("This email address is already assigned to an account.")
+        return email
+
+
+class RecoveryEmailForm(forms.Form):
+    email = forms.EmailField(max_length=254)
+
+    def __init__(self, *args, account=None, check_unique=True, **kwargs):
+        self.account = account
+        self.check_unique = check_unique
+        super().__init__(*args, **kwargs)
+
+    def clean_email(self):
+        email = self.cleaned_data["email"].strip().casefold()
+        matches = get_user_model().objects.filter(email__iexact=email)
+        if self.account:
+            matches = matches.exclude(pk=self.account.pk)
+        if self.check_unique and matches.exists():
+            raise ValidationError("This email address is already assigned to another account.")
+        return email
+
+
+class RecoveryCodeForm(forms.Form):
+    code = forms.RegexField(regex=r"^[0-9]{8}$", max_length=8, min_length=8)
 
 
 class ApplicationForm(forms.Form):

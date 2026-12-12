@@ -17,6 +17,7 @@
     <label>{{ t.username }}<input name="username" autocomplete="username" autocapitalize="off" maxlength="150" required></label>
     <label>{{ t.password }}<input name="password" type="password" autocomplete="current-password" maxlength="256" required></label>
     <button class="button gold" type="submit">{{ t.sign_in }} <span aria-hidden="true">↗</span></button>
+    <a href="{% url 'forgot_password' %}">{{ t.forgot_password }}</a>
   </form>
 </section>
 {% endblock %}

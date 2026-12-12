@@ -11,12 +11,12 @@
       <h2>{{ t.roles }}</h2>
       <ul class="roles">{% for role in group.roles.values %}<li>{{ role }}</li>{% endfor %}</ul>
     </section>
-    <section class="panel">
-      <h2>{% if request.user.is_superuser %}{{ t.applications }}{% else %}{{ t.own_applications }}{% endif %}</h2>
+    {% if request.user.is_superuser %}<section class="panel">
+      <h2>{{ t.applications }}</h2>
       <ul class="records">{% for item in page %}<li><a href="{% url 'application' item.pk %}">{{ item.full_name }}</a><span>{{ item.created|date:"Y-m-d" }}</span></li>
       {% empty %}<li class="muted">{{ t.empty_records }}</li>{% endfor %}</ul>
       {% include 'pagination.html' %}
-    </section>
+    </section>{% endif %}
   </div>
 </div>
 {% endblock %}

@@ -1,4 +1,5 @@
 import os
+import ipaddress
 from pathlib import Path
 
 from django.core.exceptions import ImproperlyConfigured
@@ -12,6 +13,34 @@ if not DEBUG and (len(SECRET_KEY) < 50 or len(set(SECRET_KEY)) < 15 or SECRET_KE
 ALLOWED_HOSTS = [host.strip() for host in os.getenv("BIGPATH_HOSTS", "localhost,127.0.0.1,[::1]" if DEBUG else "").split(",") if host.strip()]
 if not DEBUG and (not ALLOWED_HOSTS or "*" in ALLOWED_HOSTS):
     raise ImproperlyConfigured("Set BIGPATH_HOSTS to the exact deployment hostname(s).")
+
+try:
+    ACCESS_CIDRS = tuple(ipaddress.ip_network(value.strip(), strict=False)
+                         for value in os.getenv("BIGPATH_ACCESS_CIDRS", "").split(",") if value.strip())
+except ValueError as error:
+    raise ImproperlyConfigured("BIGPATH_ACCESS_CIDRS must contain valid comma-separated IP networks.") from error
+if DEBUG and not ACCESS_CIDRS:
+    ACCESS_CIDRS = (ipaddress.ip_network("127.0.0.0/8"), ipaddress.ip_network("::1/128"))
+if not DEBUG and (not ACCESS_CIDRS or any(network.prefixlen == 0 for network in ACCESS_CIDRS)):
+    raise ImproperlyConfigured("Set BIGPATH_ACCESS_CIDRS to the actual private office or VPN networks allowed to use the portal.")
+
+PASSWORD_RESET_CODE_TTL_SECONDS = 600
+PASSWORD_RESET_CODE_MAX_ATTEMPTS = 5
+PASSWORD_RESET_RESEND_SECONDS = 60
+if DEBUG:
+    EMAIL_BACKEND = os.getenv("BIGPATH_EMAIL_BACKEND", "django.core.mail.backends.console.EmailBackend")
+else:
+    EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
+    EMAIL_HOST = os.getenv("BIGPATH_EMAIL_HOST", "")
+    EMAIL_PORT = int(os.getenv("BIGPATH_EMAIL_PORT", "587"))
+    EMAIL_HOST_USER = os.getenv("BIGPATH_EMAIL_USER", "")
+    EMAIL_HOST_PASSWORD = os.getenv("BIGPATH_EMAIL_PASSWORD", "")
+    EMAIL_USE_TLS = True
+    EMAIL_USE_SSL = False
+    EMAIL_TIMEOUT = 10
+    DEFAULT_FROM_EMAIL = os.getenv("BIGPATH_EMAIL_FROM", "")
+    if not all((EMAIL_HOST, EMAIL_HOST_USER, EMAIL_HOST_PASSWORD, DEFAULT_FROM_EMAIL)):
+        raise ImproperlyConfigured("Configure BIGPATH_EMAIL_HOST, BIGPATH_EMAIL_USER, BIGPATH_EMAIL_PASSWORD, and BIGPATH_EMAIL_FROM for recovery email.")
 
 ROOT_URLCONF = "bigpath.urls"
 WSGI_APPLICATION = "bigpath.wsgi.application"

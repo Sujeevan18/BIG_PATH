@@ -1,5 +1,6 @@
 from django.conf import settings
 from django.db import models
+from django.utils import timezone
 
 
 class AccountSetup(models.Model):
@@ -15,6 +16,13 @@ class LoginAttempt(models.Model):
 
     class Meta:
         constraints = [models.UniqueConstraint(fields=("key", "window"), name="unique_login_window")]
+
+
+class PasswordResetCode(models.Model):
+    account = models.OneToOneField(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
+    code_hash = models.CharField(max_length=64)
+    created_at = models.DateTimeField(default=timezone.now)
+    attempts = models.PositiveSmallIntegerField(default=0)
 
 
 class Counter(models.Model):

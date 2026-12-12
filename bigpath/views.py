@@ -1,5 +1,7 @@
 import ipaddress
 import json
+import secrets
+import smtplib
 import time
 import unicodedata
 from functools import wraps
@@ -7,7 +9,8 @@ from functools import wraps
 from django import forms
 from django.conf import settings
 from django.contrib.auth import authenticate, get_user_model, login, logout, update_session_auth_hash
-from django.contrib.auth.forms import PasswordChangeForm
+from django.contrib.auth.forms import PasswordChangeForm, SetPasswordForm
+from django.core.mail import send_mail
 from django.core.paginator import Paginator
 from django.core.validators import MaxLengthValidator
 from django.core.serializers.json import DjangoJSONEncoder
@@ -15,12 +18,13 @@ from django.db import IntegrityError, transaction
 from django.db.models import F
 from django.http import FileResponse, Http404, HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
-from django.utils.crypto import salted_hmac
+from django.utils import timezone
+from django.utils.crypto import constant_time_compare, salted_hmac
 from django.views.decorators.http import require_GET, require_POST, require_http_methods
 
 from .content import CATEGORIES, COUNTERS, LANGUAGES, ROOT, categories, company, strings
-from .forms import ApplicationForm, MemberForm
-from .models import AccountSetup, Application, Counter, LoginAttempt
+from .forms import ApplicationForm, MemberForm, RecoveryCodeForm, RecoveryEmailForm
+from .models import AccountSetup, Application, Counter, LoginAttempt, PasswordResetCode
 
 User = get_user_model()
 IMAGE_NAMES = {"office", "identity", "quality", "safety", "innovation", "dedication", "form-reference", "construction", "civil",
@@ -32,14 +36,17 @@ def private_headers(get_response):
         lang = request.GET.get("lang", request.COOKIES.get("bigpath_lang", "en"))
         request.lang = lang if lang in LANGUAGES else "en"
         request.t = strings(request.lang)
-        try:
-            size = int(request.META.get("CONTENT_LENGTH") or 0)
-        except ValueError:
-            size = -1
-        if size < 0 or size > 3 * 1024 * 1024:
-            response = screen(request, "message.html", 413, heading=request.t["too_large"])
+        if not settings.DEBUG and not client_ip_allowed(request):
+            response = HttpResponse(status=404)
         else:
-            response = get_response(request)
+            try:
+                size = int(request.META.get("CONTENT_LENGTH") or 0)
+            except ValueError:
+                size = -1
+            if size < 0 or size > 3 * 1024 * 1024:
+                response = screen(request, "message.html", 413, heading=request.t["too_large"])
+            else:
+                response = get_response(request)
         response["Cache-Control"] = "private, no-store"
         response["Content-Language"] = request.lang
         response["X-Robots-Tag"] = "noindex, nofollow"
@@ -51,7 +58,42 @@ def private_headers(get_response):
             response.set_cookie("bigpath_lang", request.lang, max_age=31536000,
                                 secure=not settings.DEBUG, httponly=True, samesite="Lax")
         return response
+
     return middleware
+
+
+def request_ip(request):
+    proxy_address = request.META.get("HTTP_X_REAL_IP") if settings.TRUST_HTTPS_PROXY else None
+    try:
+        return ipaddress.ip_address(proxy_address or request.META.get("REMOTE_ADDR", ""))
+    except ValueError:
+        return None
+
+
+def client_ip_allowed(request):
+    address = request_ip(request)
+    return address is not None and any(address.version == network.version and address in network
+                                       for network in settings.ACCESS_CIDRS)
+
+
+def reserve_recovery_attempt(request, email):
+    address = request_ip(request)
+    ip = str(address) if address else "unknown"
+    window = int(time.time()) // 900
+    limits = [(f"ip:{ip}", 8), (f"email:{email.casefold()}", 3)]
+    with transaction.atomic():
+        for subject, limit in limits:
+            key = salted_hmac("bigpath-recovery-limit", subject, algorithm="sha256").hexdigest()
+            item, _ = LoginAttempt.objects.get_or_create(key=key, window=window)
+            if not LoginAttempt.objects.filter(pk=item.pk, attempts__lt=limit).update(attempts=F("attempts") + 1):
+                return False
+        LoginAttempt.objects.filter(window__lt=window - 1).delete()
+    return True
+
+
+def password_reset_digest(user, code):
+    return salted_hmac("bigpath-password-reset", f"{user.pk}:{code}", secret=settings.SECRET_KEY,
+                       algorithm="sha256").hexdigest()
 
 
 def screen(request, template, status=200, **context):
@@ -88,14 +130,10 @@ def member(view):
 
 
 def reserve_login_attempt(request, username):
-    direct_address = request.META.get("REMOTE_ADDR", "")
-    proxy_address = request.META.get("HTTP_X_REAL_IP") if settings.TRUST_HTTPS_PROXY else None
-    try:
-        address = str(ipaddress.ip_address(proxy_address or direct_address))
-    except ValueError:
-        address = "unknown"
+    address = request_ip(request)
+    ip = str(address) if address else "unknown"
     window = int(time.time()) // 900
-    limits = [(f"ip:{address}", 50), (f"user:{username.lower()}", 12)]
+    limits = [(f"ip:{ip}", 50), (f"user:{username.lower()}", 12)]
     with transaction.atomic():
         for subject, limit in limits:
             key = salted_hmac("bigpath-login", subject, algorithm="sha256").hexdigest()
@@ -104,6 +142,98 @@ def reserve_login_attempt(request, username):
                 return False
         LoginAttempt.objects.filter(window__lt=window - 1).delete()
     return True
+
+
+@require_http_methods(["GET", "POST"])
+def forgot_password(request):
+    form = RecoveryEmailForm(request.POST if request.method == "POST" else None, check_unique=False)
+    if request.method == "POST" and form.is_valid():
+        email = form.cleaned_data["email"]
+        request.session.pop("password_reset_account_id", None)
+        account_id = None
+        if reserve_recovery_attempt(request, email):
+            accounts = User.objects.filter(email__iexact=email, is_active=True)[:2]
+            matches = list(accounts)
+            if len(matches) == 1:
+                user = matches[0]
+                now = timezone.now()
+                current = PasswordResetCode.objects.filter(account=user).first()
+                if current and (now - current.created_at).total_seconds() < settings.PASSWORD_RESET_RESEND_SECONDS:
+                    if (now - current.created_at).total_seconds() < settings.PASSWORD_RESET_CODE_TTL_SECONDS:
+                        account_id = user.pk
+                else:
+                    code = f"{secrets.randbelow(100_000_000):08d}"
+                    try:
+                        delivered = send_mail(
+                            "BIG PATH password recovery code",
+                            f"Your BIG PATH password recovery code is {code}. It expires in 10 minutes. "
+                            "If you did not request this, ignore this email.",
+                            settings.DEFAULT_FROM_EMAIL,
+                            [user.email],
+                            fail_silently=False,
+                        )
+                    except (smtplib.SMTPException, OSError):
+                        delivered = 0
+                    if delivered == 1:
+                        PasswordResetCode.objects.update_or_create(
+                            account=user,
+                            defaults={"code_hash": password_reset_digest(user, code), "created_at": now, "attempts": 0},
+                        )
+                        account_id = user.pk
+        request.session["password_reset_account_id"] = account_id
+        request.session.set_expiry(settings.PASSWORD_RESET_CODE_TTL_SECONDS)
+        return screen(request, "password_reset_sent.html", title=request.t["forgot_password"])
+    return screen(request, "forgot_password.html", title=request.t["forgot_password"], form=form)
+
+
+@require_http_methods(["GET", "POST"])
+def reset_password(request):
+    user_id = request.session.get("password_reset_account_id")
+    user = User.objects.filter(pk=user_id, is_active=True).first() if user_id else None
+    form_data = request.POST if request.method == "POST" else None
+    code_form = RecoveryCodeForm(form_data)
+    password_form = SetPasswordForm(user or User(), form_data)
+    for field in password_form.fields.values():
+        field.validators.append(MaxLengthValidator(256))
+        field.widget.attrs["maxlength"] = 256
+    error = False
+    if request.method == "POST":
+        code_valid = code_form.is_valid()
+        password_valid = password_form.is_valid()
+        completed = False
+        if user:
+            with transaction.atomic():
+                reset = PasswordResetCode.objects.select_for_update().filter(account=user).first()
+                if (not reset or (timezone.now() - reset.created_at).total_seconds() >= settings.PASSWORD_RESET_CODE_TTL_SECONDS
+                        or reset.attempts >= settings.PASSWORD_RESET_CODE_MAX_ATTEMPTS):
+                    error = True
+                elif not code_valid or not constant_time_compare(
+                    reset.code_hash, password_reset_digest(user, code_form.cleaned_data["code"])
+                ):
+                    reset.attempts += 1
+                    reset.save(update_fields=["attempts"])
+                    error = True
+                elif password_valid:
+                    password_form.save()
+                    AccountSetup.objects.filter(account=user).update(
+                        must_change_password=False, session_version=F("session_version") + 1,
+                    )
+                    reset.delete()
+                    completed = True
+        else:
+            error = True
+        if completed:
+            request.session.flush()
+            return redirect("sign_in")
+    for key, field in password_form.fields.items():
+        if key in request.t:
+            field.label = request.t[key]
+        field.help_text = ""
+    code_form.fields["code"].label = request.t["recovery_code"]
+    if code_form.errors:
+        code_form.fields["code"].error_messages["invalid"] = request.t["invalid"]
+    return screen(request, "reset_password.html", title=request.t["reset_password"], code_form=code_form,
+                  password_form=password_form, error=error)
 
 
 @require_http_methods(["GET", "POST"])
@@ -176,7 +306,7 @@ def workforce(request):
 
 def visible_applications(user):
     records = Application.objects.all().defer("photo")
-    return records if user.is_superuser else records.filter(applicant=user)
+    return records if user.is_superuser else Application.objects.none()
 
 
 @require_GET
@@ -203,15 +333,23 @@ def apply(request):
         slug = details.pop("category")
         full_name = details.pop("full_name")
         city = details.pop("city")
-        record = Application.objects.create(applicant=request.user, category=slug, full_name=full_name,
-                                            city=city, photo=photo, details=json.loads(json.dumps(details, cls=DjangoJSONEncoder)))
-        return redirect("application", pk=record.pk)
+        Application.objects.create(applicant=request.user, category=slug, full_name=full_name,
+                                   city=city, photo=photo, details=json.loads(json.dumps(details, cls=DjangoJSONEncoder)))
+        return redirect("application_submitted")
     return screen(request, "apply.html", title=request.t["apply"], form=form)
 
 
 @require_GET
 @member
+def application_submitted(request):
+    return screen(request, "message.html", heading=request.t["application_received"])
+
+
+@require_GET
+@member
 def application(request, pk):
+    if not request.user.is_superuser:
+        raise Http404
     record = get_object_or_404(visible_applications(request.user), pk=pk)
     t = request.t
     details = record.details
@@ -239,6 +377,8 @@ def application(request, pk):
 @require_GET
 @member
 def application_photo(request, pk):
+    if not request.user.is_superuser:
+        raise Http404
     record = get_object_or_404(visible_applications(request.user).only("photo"), pk=pk, photo__isnull=False)
     return HttpResponse(bytes(record.photo), content_type="image/jpeg")
 
@@ -268,11 +408,14 @@ def manage(request):
         return screen(request, "message.html", 403, heading=request.t["forbidden"])
     t = request.t
     action = request.POST.get("action") if request.method == "POST" else None
-    if request.method == "POST" and action not in {"counters", "create", "toggle"}:
+    if request.method == "POST" and action not in {"counters", "create", "toggle", "self_email", "member_email"}:
         return HttpResponse(status=400)
     counts = CountersForm(request.POST if action == "counters" else None, t=t,
                           initial=dict(Counter.objects.values_list("slug", "value")))
     account = MemberForm(request.POST if action == "create" else None)
+    self_email_form = RecoveryEmailForm(request.POST if action == "self_email" else None,
+                                        account=request.user, initial={"email": request.user.email})
+    self_email_form.fields["email"].label = t["email"]
     error = False
     if action == "counters" and counts.is_valid():
         with transaction.atomic():
@@ -287,6 +430,25 @@ def manage(request):
             error = True
         else:
             return redirect("/manage/?saved=1")
+    if action == "self_email":
+        if self_email_form.is_valid():
+            request.user.email = self_email_form.cleaned_data["email"]
+            request.user.save(update_fields=["email"])
+            return redirect("/manage/?saved=1")
+        error = True
+    if action == "member_email":
+        raw_id = request.POST.get("account", "")
+        if not raw_id.isascii() or not raw_id.isdecimal() or len(raw_id) > 16:
+            return HttpResponse(status=400)
+        target = get_object_or_404(User, pk=int(raw_id), is_superuser=False, is_staff=False,
+                                   accountsetup__isnull=False)
+        member_email_form = RecoveryEmailForm(request.POST, account=target)
+        member_email_form.fields["email"].label = t["email"]
+        if member_email_form.is_valid():
+            target.email = member_email_form.cleaned_data["email"]
+            target.save(update_fields=["email"])
+            return redirect("/manage/?saved=1")
+        error = True
     if action == "toggle":
         raw_id = request.POST.get("account", "")
         if not raw_id.isascii() or not raw_id.isdecimal() or len(raw_id) > 16:
@@ -296,10 +458,13 @@ def manage(request):
             target.is_active = request.POST.get("enabled") == "1"
             target.save(update_fields=["is_active"])
             AccountSetup.objects.filter(account=target).update(session_version=F("session_version") + 1)
+            PasswordResetCode.objects.filter(account=target).delete()
         return redirect("/manage/?saved=1")
-    for key, label in (("username", "username"), ("password1", "temporary_password"), ("password2", "new_password2")):
+    for key, label in (("username", "username"), ("email", "email"),
+                       ("password1", "temporary_password"), ("password2", "new_password2")):
         account.fields[key].label = t[label]
         account.fields[key].help_text = ""
     page = Paginator(User.objects.filter(accountsetup__isnull=False).order_by("username"), 24).get_page(request.GET.get("page"))
-    return screen(request, "manage.html", title=t["manage"], counts=counts, account=account, page=page,
+    return screen(request, "manage.html", title=t["manage"], counts=counts, account=account,
+                  self_email_form=self_email_form, page=page,
                   saved=request.GET.get("saved") == "1", error=error)

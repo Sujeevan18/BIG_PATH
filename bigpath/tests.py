@@ -3,12 +3,13 @@ import re
 
 from django.contrib.auth import get_user_model
 from django.core.files.uploadedfile import SimpleUploadedFile
-from django.test import Client, TestCase
+from django.core import mail
+from django.test import Client, TestCase, override_settings
 from django.urls import reverse
 from PIL import Image
 
 from .content import CATEGORIES
-from .models import AccountSetup, Application, Counter
+from .models import AccountSetup, Application, Counter, PasswordResetCode
 
 User = get_user_model()
 PASSWORD = "Private-test-account#four"
@@ -19,9 +20,9 @@ REPLACEMENT = "Replacement-private#forty"
 class PortalTests(TestCase):
     @classmethod
     def setUpTestData(cls):
-        cls.admin = User.objects.create_superuser("owner", password=PASSWORD)
-        cls.member = User.objects.create_user("worker", password=PASSWORD)
-        cls.other = User.objects.create_user("other", password=PASSWORD)
+        cls.admin = User.objects.create_superuser("owner", email="owner@example.com", password=PASSWORD)
+        cls.member = User.objects.create_user("worker", email="worker@example.com", password=PASSWORD)
+        cls.other = User.objects.create_user("other", email="other@example.com", password=PASSWORD)
 
     def test_private_routes_and_real_login(self):
         client = Client(enforce_csrf_checks=True)
@@ -43,9 +44,19 @@ class PortalTests(TestCase):
     def test_admin_can_provision_revoke_and_set_counters(self):
         self.client.force_login(self.admin)
         self.assertEqual(self.client.post("/manage/", {
-            "action": "create", "username": "new-member", "password1": TEMPORARY, "password2": TEMPORARY,
+            "action": "self_email", "email": "owner-new@example.com",
+        }).status_code, 302)
+        self.assertEqual(self.client.post("/manage/", {
+            "action": "create", "username": "new-member", "email": "new-member@example.com",
+            "password1": TEMPORARY, "password2": TEMPORARY,
         }).status_code, 302)
         account = User.objects.get(username="new-member")
+        self.assertEqual(account.email, "new-member@example.com")
+        self.assertEqual(self.client.post("/manage/", {
+            "action": "member_email", "account": account.pk, "email": "updated-member@example.com",
+        }).status_code, 302)
+        account.refresh_from_db()
+        self.assertEqual(account.email, "updated-member@example.com")
         member = Client()
         self.assertRedirects(member.post("/sign-in/", {"username": account.username, "password": TEMPORARY}),
                              "/password/", fetch_redirect_response=False)
@@ -63,7 +74,7 @@ class PortalTests(TestCase):
         self.assertIsNone(Counter.objects.get(pk="handover").value)
         self.assertContains(self.client.get("/"), '>12</span>')
 
-    def test_application_and_photo_are_visible_to_owner_and_admin(self):
+    def test_application_and_photo_are_visible_only_to_admin(self):
         self.client.force_login(self.member)
         data = {
             "category": "engineering", "role": "engineering.civil-engineers", "full_name": "Sample Worker",
@@ -76,13 +87,14 @@ class PortalTests(TestCase):
         picture = io.BytesIO()
         Image.new("RGB", (20, 16), "orange").save(picture, "PNG")
         data["photo"] = SimpleUploadedFile("photo.png", picture.getvalue(), "image/png")
-        self.assertEqual(self.client.post("/apply/?lang=ta", data).status_code, 302)
+        submitted = self.client.post("/apply/?lang=ta", data)
+        self.assertRedirects(submitted, "/application-submitted/", fetch_redirect_response=False)
         record = Application.objects.get()
         self.assertEqual(record.details["declaration_language"], "ta")
         url = reverse("application", args=[record.pk])
         photo_url = reverse("application_photo", args=[record.pk])
-        self.assertContains(self.client.get(url), "Sample Worker")
-        self.assertEqual(self.client.get(photo_url)["Content-Type"], "image/jpeg")
+        self.assertEqual(self.client.get(url).status_code, 404)
+        self.assertEqual(self.client.get(photo_url).status_code, 404)
         self.client.force_login(self.other)
         self.assertEqual(self.client.get(url).status_code, 404)
         self.assertEqual(self.client.get(photo_url).status_code, 404)
@@ -90,6 +102,24 @@ class PortalTests(TestCase):
         self.client.force_login(self.admin)
         self.assertContains(self.client.get(url), "Sample Worker")
         self.assertEqual(self.client.get(photo_url).status_code, 200)
+
+    @override_settings(EMAIL_BACKEND="django.core.mail.backends.locmem.EmailBackend")
+    def test_email_recovery_uses_single_use_expiring_code_without_account_enumeration(self):
+        client = Client()
+        known = client.post("/forgot-password/", {"email": "worker@example.com"})
+        unknown = Client().post("/forgot-password/", {"email": "unknown@example.com"})
+        self.assertEqual(known.content, unknown.content)
+        self.assertEqual(len(mail.outbox), 1)
+        code = re.search(r"\b([0-9]{8})\b", mail.outbox[0].body)[1]
+        saved_code = PasswordResetCode.objects.get(account=self.member)
+        self.assertNotEqual(saved_code.code_hash, code)
+        response = client.post("/reset-password/", {
+            "code": code, "new_password1": REPLACEMENT, "new_password2": REPLACEMENT,
+        })
+        self.assertRedirects(response, "/sign-in/", fetch_redirect_response=False)
+        self.member.refresh_from_db()
+        self.assertTrue(self.member.check_password(REPLACEMENT))
+        self.assertFalse(PasswordResetCode.objects.filter(account=self.member).exists())
 
     def test_all_localized_routes_render_and_login_is_throttled(self):
         self.client.force_login(self.admin)
