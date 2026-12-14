@@ -2,6 +2,7 @@
   {% for group in categories %}
   <a class="card category-card" href="{% url 'category' group.slug %}">
     <img class="category-motion" src="{% url 'media' group.image %}" alt="" loading="lazy">
+    <span class="motion-scene motion-{{ group.slug }}" aria-hidden="true"><i></i><b></b><em></em></span>
     <div class="card-body"><h3>{{ group.label }}</h3><span class="arrow" aria-hidden="true">↗</span></div>
   </a>
   {% endfor %}
