@@ -27,7 +27,10 @@
       </article>
       {% endfor %}
     </div>
-    <div class="financial-grid" aria-label="{{ t.financial_data }}">
+  </section>
+  <section class="section bordered financial-overview" aria-labelledby="financial-title">
+    <div class="section-head"><h2 id="financial-title">{{ t.financial_data }}</h2></div>
+    <div class="financial-grid">
       {% for item in financial_metrics %}
       <article class="financial-card"><h3>{{ item.label }}</h3>
         {% if item.amount is None %}<p class="muted">{{ t.unset }}</p>{% else %}<p class="financial-amount">LKR {{ item.amount|floatformat:2 }}</p>{% endif %}
