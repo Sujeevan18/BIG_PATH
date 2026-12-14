@@ -89,7 +89,7 @@ class PortalTests(TestCase):
         }).status_code, 302)
         self.assertContains(self.client.get("/"), "LKR 125000.50")
         self.client.force_login(self.member)
-        self.assertNotContains(self.client.get("/"), "125000.50")
+        self.assertContains(self.client.get("/"), "LKR 125000.50")
         self.assertEqual(self.client.post("/manage/", {"action": "financials"}).status_code, 403)
 
     def test_application_and_photo_are_visible_only_to_admin(self):

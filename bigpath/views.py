@@ -290,7 +290,7 @@ def password(request):
 def dashboard(request):
     saved = dict(Counter.objects.values_list("slug", "value"))
     financial = {slug: (amount, period) for slug, amount, period in
-                 FinancialMetric.objects.values_list("slug", "amount", "period")} if request.user.is_superuser else {}
+                 FinancialMetric.objects.values_list("slug", "amount", "period")}
     return screen(request, "dashboard.html", title=request.t["home"], company=company(request.lang),
                   metrics=[{"label": request.t[key], "value": saved.get(key), "image": image}
                            for key, image in COUNTERS.items()],
@@ -298,8 +298,7 @@ def dashboard(request):
                             for key in ("construction", "civil", "training")],
                   categories=categories(request.lang),
                   financial_metrics=[{"label": request.t[key], "amount": financial.get(key, (None, ""))[0],
-                                      "period": financial.get(key, (None, ""))[1]} for key in FINANCIAL_METRICS]
-                  if request.user.is_superuser else [],
+                                      "period": financial.get(key, (None, ""))[1]} for key in FINANCIAL_METRICS],
                   values=[(key, request.t[key]) for key in ("quality", "safety", "innovation", "dedication")])
 
 

@@ -27,7 +27,6 @@
       </article>
       {% endfor %}
     </div>
-    {% if request.user.is_superuser %}
     <div class="financial-grid" aria-label="{{ t.financial_data }}">
       {% for item in financial_metrics %}
       <article class="financial-card"><h3>{{ item.label }}</h3>
@@ -36,7 +35,6 @@
       </article>
       {% endfor %}
     </div>
-    {% endif %}
   </section>
   <section class="section bordered" id="services">
     <div class="section-head"><h2>{{ t.services }}</h2></div>
