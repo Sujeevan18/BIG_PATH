@@ -216,8 +216,11 @@ fieldset > p, fieldset > .field, fieldset > .form-grid:not(:first-child), .check
 
 /* Motion on workforce imagery */
 .category-card { position: relative; }
-.category-motion { transform: scale(1.02); animation: workforce-drift 18s ease-in-out infinite alternate; }
-@keyframes workforce-drift { from { transform: scale(1.02) translateX(0); } to { transform: scale(1.12) translateX(-1.5%); } }
+.category-motion { transform: scale(1.08); animation: workforce-drift 9s ease-in-out infinite alternate; }
+@keyframes workforce-drift {
+    from { transform: scale(1.08) translate(0, 0); }
+    to { transform: scale(1.25) translate(-4%, -2%); }
+}
 .financial-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-top: 20px; }
 .financial-card { min-width: 0; padding: 16px; border: 1px solid var(--line); border-radius: var(--radius); background: #1c1914; }
 .financial-card h3 { color: var(--muted); font-size: .9rem; }
