@@ -6,6 +6,7 @@
     <div><a class="crumb" href="{% url 'workforce' %}">← {{ t.workforce }}</a><h1>{{ t.apply }}</h1></div>
     <a href="{% url 'media' 'form-reference' %}">{{ t.reference }} ↗</a>
   </div>
+  <p class="panel application-office"><strong>{{ t.office_phone }}:</strong><a href="tel:+94777482728">+94 77 748 2728</a></p>
   <form method="post" enctype="multipart/form-data" class="stack">
     {% csrf_token %}
     {% if form.errors %}<p class="alert" role="alert">{{ t.error_form }}</p>{% endif %}

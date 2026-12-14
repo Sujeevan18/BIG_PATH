@@ -148,6 +148,8 @@ dt { color: var(--muted); }
 .muted { color: var(--muted); }
 .page { padding-top: clamp(28px, 5vw, 68px); }
 .page-head { margin-bottom: 24px; }
+.application-office { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 0 20px; padding: 14px 18px; color: var(--muted); }
+.application-office a { color: var(--gold); font-weight: 750; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 .page-head h1 + p { margin-top: 10px; color: var(--muted); }
 .page-head h1 + .button { margin-top: 20px; }
 .crumb { display: inline-block; margin-bottom: 12px; }
