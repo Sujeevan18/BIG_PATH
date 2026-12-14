@@ -22,6 +22,7 @@ CATEGORY_IMAGES = {
     "machinery": "machinery", "management": "civil", "general-support": "construction",
 }
 COUNTERS = {"labour": "training", "technician": "technicians", "handover": "handover", "processing": "construction"}
+FINANCIAL_METRICS = ("tax_vat", "company_profit", "company_assets", "labour_share", "owners_profit")
 SKILLS = ["masonry", "plastering", "painting", "carpentry", "welding", "steel_fixing", "plumbing", "electrical", "tiling", "roofing", "machine_operation"]
 COMPANY = json.loads((ROOT / "company.json").read_text(encoding="utf-8"))
 

@@ -23,7 +23,7 @@ error_password|Check the current password and choose a strong, matching new pass
 manage|Administration|நிர்வாகம்|පරිපාලනය
 hero1|Building trust.|நம்பிக்கையைக் கட்டுவோம்.|විශ්වාසය ගොඩනඟමු.
 hero2|Creating futures.|எதிர்காலத்தை உருவாக்குவோம்.|අනාගතය නිර්මාණය කරමු.
-hero_copy|Construction, professional engineering and skilled workforce development, starting in Jaffna.|யாழ்ப்பாணத்தில் தொடங்கும் கட்டுமானம், தொழில்முறை பொறியியல் மற்றும் திறன்மிக்க பணியாளர் மேம்பாடு.|යාපනයෙන් ආරම්භ වන ඉදිකිරීම්, වෘත්තීය ඉංජිනේරු සේවා සහ දක්ෂ ශ්‍රමික සංවර්ධනය.
+hero_copy|Construction, professional engineering and skilled workforce development.|கட்டுமானம், தொழில்முறை பொறியியல் மற்றும் திறமையான பணியாளர் மேம்பாடு.|ඉදිකිරීම්, වෘත්තීය ඉංජිනේරු සේවා සහ දක්ෂ ශ්‍රමික සංවර්ධනය.
 explore|Explore workforce|பணியாளர் பிரிவுகளைக் காண்க|ශ්‍රම බලකාය බලන්න
 service_link|View services|சேவைகளைக் காண்க|සේවා බලන්න
 at_glance|Big Path at a glance|BIG PATH ஒரு பார்வை|BIG PATH එක බැල්මකින්
@@ -147,3 +147,11 @@ recovery_email_help|Use a unique address the account holder can access. Password
 update_email|Update email|மின்னஞ்சலைப் புதுப்பிக்கவும்|ඊමේල් යාවත්කாலிக்கவும்
 application_received|Your application has been received.|உங்கள் விண்ணப்பம் பெறப்பட்டது.|ඔබගේ අයදුම්පත ලැබී ඇත.
 send_code|Send recovery code|மீட்புக் குறியீட்டை அனுப்பவும்|ප්‍රතිසාධන කේතය යවන්න
+financial_data|Company financial overview|நிறுவன நிதி மேலோட்டம்|සමාගමේ මූල්‍ය සාරාංශය
+financial_help|Enter confirmed figures and the accounting period. Values are shown to administrators only.|உறுதிப்படுத்தப்பட்ட தொகைகளையும் கணக்கியல் காலத்தையும் உள்ளிடவும். இந்த மதிப்புகள் நிர்வாகிகளுக்கு மட்டுமே காட்டப்படும்.|තහවුරු කළ අගයන් සහ ගිණුම්කරණ කාලය ඇතුළත් කරන්න. මෙම අගයන් පරිපාලකයන්ට පමණක් පෙන්වනු ලැබේ.
+financial_period|Accounting period|கணக்கியல் காலம்|ගිණුම්කරණ කාලය
+tax_vat|Tax and VAT paid to government|அரசுக்கு செலுத்திய வரி மற்றும் VAT|රජයට ගෙවූ බදු සහ VAT
+company_profit|Company profit|நிறுவன லாபம்|සමාගමේ ලාභය
+company_assets|Company assets|நிறுவன சொத்துகள்|සමාගමේ වත්කම්
+labour_share|Profit share allocated to labour|தொழிலாளர்களுக்கான இலாபப் பங்கு|ශ්‍රමිකයන්ට වෙන් කළ ලාභ කොටස
+owners_profit|Owners' profit|உரிமையாளர்களின் லாபம்|හිමිකරුවන්ගේ ලාභය

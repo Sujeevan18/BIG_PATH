@@ -22,9 +22,9 @@ from django.utils import timezone
 from django.utils.crypto import constant_time_compare, salted_hmac
 from django.views.decorators.http import require_GET, require_POST, require_http_methods
 
-from .content import CATEGORIES, COUNTERS, LANGUAGES, ROOT, categories, company, strings
+from .content import CATEGORIES, COUNTERS, FINANCIAL_METRICS, LANGUAGES, ROOT, categories, company, strings
 from .forms import ApplicationForm, MemberForm, RecoveryCodeForm, RecoveryEmailForm
-from .models import AccountSetup, Application, Counter, LoginAttempt, PasswordResetCode
+from .models import AccountSetup, Application, Counter, FinancialMetric, LoginAttempt, PasswordResetCode
 
 User = get_user_model()
 IMAGE_NAMES = {"office", "identity", "quality", "safety", "innovation", "dedication", "form-reference", "construction", "civil",
@@ -289,12 +289,17 @@ def password(request):
 @member
 def dashboard(request):
     saved = dict(Counter.objects.values_list("slug", "value"))
+    financial = {slug: (amount, period) for slug, amount, period in
+                 FinancialMetric.objects.values_list("slug", "amount", "period")} if request.user.is_superuser else {}
     return screen(request, "dashboard.html", title=request.t["home"], company=company(request.lang),
                   metrics=[{"label": request.t[key], "value": saved.get(key), "image": image}
                            for key, image in COUNTERS.items()],
                   services=[{"label": request.t[key], "description": request.t[key + "_desc"], "image": key}
                             for key in ("construction", "civil", "training")],
                   categories=categories(request.lang),
+                  financial_metrics=[{"label": request.t[key], "amount": financial.get(key, (None, ""))[0],
+                                      "period": financial.get(key, (None, ""))[1]} for key in FINANCIAL_METRICS]
+                  if request.user.is_superuser else [],
                   values=[(key, request.t[key]) for key in ("quality", "safety", "innovation", "dedication")])
 
 
@@ -401,6 +406,17 @@ class CountersForm(forms.Form):
             )
 
 
+class FinancialMetricsForm(forms.Form):
+    def __init__(self, *args, t, **kwargs):
+        super().__init__(*args, **kwargs)
+        for key in FINANCIAL_METRICS:
+            self.fields[f"{key}_amount"] = forms.DecimalField(
+                label=t[key], min_value=0, max_digits=16, decimal_places=2, required=False,
+                error_messages=dict.fromkeys(("invalid", "min_value", "max_value", "max_digits", "max_decimal_places"), t["invalid"]),
+            )
+            self.fields[f"{key}_period"] = forms.CharField(label=t["financial_period"], max_length=80, required=False)
+
+
 @require_http_methods(["GET", "POST"])
 @member
 def manage(request):
@@ -408,10 +424,15 @@ def manage(request):
         return screen(request, "message.html", 403, heading=request.t["forbidden"])
     t = request.t
     action = request.POST.get("action") if request.method == "POST" else None
-    if request.method == "POST" and action not in {"counters", "create", "toggle", "self_email", "member_email"}:
+    if request.method == "POST" and action not in {"counters", "financials", "create", "toggle", "self_email", "member_email"}:
         return HttpResponse(status=400)
     counts = CountersForm(request.POST if action == "counters" else None, t=t,
                           initial=dict(Counter.objects.values_list("slug", "value")))
+    financial_initial = {}
+    for slug, amount, period in FinancialMetric.objects.values_list("slug", "amount", "period"):
+        financial_initial[f"{slug}_amount"] = amount
+        financial_initial[f"{slug}_period"] = period
+    financial_form = FinancialMetricsForm(request.POST if action == "financials" else None, t=t, initial=financial_initial)
     account = MemberForm(request.POST if action == "create" else None)
     self_email_form = RecoveryEmailForm(request.POST if action == "self_email" else None,
                                         account=request.user, initial={"email": request.user.email})
@@ -421,6 +442,15 @@ def manage(request):
         with transaction.atomic():
             for key, value in counts.cleaned_data.items():
                 Counter.objects.update_or_create(slug=key, defaults={"value": value})
+        return redirect("/manage/?saved=1")
+    if action == "financials" and financial_form.is_valid():
+        with transaction.atomic():
+            for key in FINANCIAL_METRICS:
+                FinancialMetric.objects.update_or_create(
+                    slug=key,
+                    defaults={"amount": financial_form.cleaned_data[f"{key}_amount"],
+                              "period": financial_form.cleaned_data[f"{key}_period"]},
+                )
         return redirect("/manage/?saved=1")
     if action == "create" and account.is_valid():
         try:
@@ -465,6 +495,6 @@ def manage(request):
         account.fields[key].label = t[label]
         account.fields[key].help_text = ""
     page = Paginator(User.objects.filter(accountsetup__isnull=False).order_by("username"), 24).get_page(request.GET.get("page"))
-    return screen(request, "manage.html", title=t["manage"], counts=counts, account=account,
+    return screen(request, "manage.html", title=t["manage"], counts=counts, financial_form=financial_form, account=account,
                   self_email_form=self_email_form, page=page,
                   saved=request.GET.get("saved") == "1", error=error)

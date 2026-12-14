@@ -1,7 +1,7 @@
 <div class="card-grid">
   {% for group in categories %}
   <a class="card category-card" href="{% url 'category' group.slug %}">
-    <img src="{% url 'media' group.image %}" alt="" loading="lazy">
+    <img class="category-motion" src="{% url 'media' group.image %}" alt="" loading="lazy">
     <div class="card-body"><h3>{{ group.label }}</h3><span class="arrow" aria-hidden="true">↗</span></div>
   </a>
   {% endfor %}

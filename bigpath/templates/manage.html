@@ -3,7 +3,15 @@
 <div class="frame page">
   <div class="page-head"><h1>{{ t.manage }}</h1></div>
   {% if saved %}<p class="notice" role="status">{{ t.saved }}</p>{% endif %}
-  {% if error or counts.errors or account.errors or self_email_form.errors %}<p class="alert" role="alert">{{ t.error_form }}</p>{% endif %}
+  {% if error or counts.errors or financial_form.errors or account.errors or self_email_form.errors %}<p class="alert" role="alert">{{ t.error_form }}</p>{% endif %}
+  <form method="post" class="panel stack">
+    {% csrf_token %}<input type="hidden" name="action" value="financials">
+    <h2>{{ t.financial_data }}</h2><p class="muted">{{ t.financial_help }}</p>
+    <div class="financial-edit-grid">
+      {% for field in financial_form %}{% include 'field.html' %}{% endfor %}
+    </div>
+    <button class="button gold self-start" type="submit">{{ t.save }}</button>
+  </form>
   <div class="two-col">
     <form method="post" class="panel stack">
       {% csrf_token %}<input type="hidden" name="action" value="counters">

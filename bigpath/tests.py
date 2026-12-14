@@ -80,6 +80,17 @@ class PortalTests(TestCase):
         self.assertEqual(Counter.objects.get(pk="labour").value, 0)
         self.assertIsNone(Counter.objects.get(pk="handover").value)
         self.assertContains(self.client.get("/"), '>12</span>')
+        self.assertEqual(self.client.post("/manage/", {
+            "action": "financials", "tax_vat_amount": "125000.50", "tax_vat_period": "FY 2026",
+            "company_profit_amount": "750000", "company_profit_period": "FY 2026",
+            "company_assets_amount": "2000000", "company_assets_period": "As of Dec 2026",
+            "labour_share_amount": "150000", "labour_share_period": "FY 2026",
+            "owners_profit_amount": "600000", "owners_profit_period": "FY 2026",
+        }).status_code, 302)
+        self.assertContains(self.client.get("/"), "LKR 125000.50")
+        self.client.force_login(self.member)
+        self.assertNotContains(self.client.get("/"), "125000.50")
+        self.assertEqual(self.client.post("/manage/", {"action": "financials"}).status_code, 403)
 
     def test_application_and_photo_are_visible_only_to_admin(self):
         self.client.force_login(self.member)

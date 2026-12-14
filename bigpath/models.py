@@ -30,6 +30,13 @@ class Counter(models.Model):
     value = models.PositiveIntegerField(null=True)
 
 
+class FinancialMetric(models.Model):
+    slug = models.SlugField(primary_key=True)
+    amount = models.DecimalField(max_digits=16, decimal_places=2, null=True, blank=True)
+    period = models.CharField(max_length=80, blank=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+
 class Application(models.Model):
     applicant = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT)
     category = models.SlugField()

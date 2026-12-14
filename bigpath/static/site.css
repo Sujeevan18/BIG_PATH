@@ -213,3 +213,15 @@ fieldset > p, fieldset > .field, fieldset > .form-grid:not(:first-child), .check
 }
 .values li { display: flex; align-items: center; gap: 8px; }
 .values img { object-fit: contain; mix-blend-mode: screen; }
+
+/* Motion on workforce imagery */
+.category-card { position: relative; }
+.category-motion { transform: scale(1.02); animation: workforce-drift 18s ease-in-out infinite alternate; }
+@keyframes workforce-drift { from { transform: scale(1.02) translateX(0); } to { transform: scale(1.12) translateX(-1.5%); } }
+.financial-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-top: 20px; }
+.financial-card { min-width: 0; padding: 16px; border: 1px solid var(--line); border-radius: var(--radius); background: #1c1914; }
+.financial-card h3 { color: var(--muted); font-size: .9rem; }
+.financial-amount { margin-top: 8px; color: var(--gold); font-size: 1.35rem; font-weight: 800; overflow-wrap: anywhere; }
+.financial-edit-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+@media (prefers-reduced-motion: reduce) { .category-motion { animation: none; transform: none; } }
+@media (max-width: 600px) { .financial-edit-grid { grid-template-columns: 1fr; } }
