@@ -155,3 +155,11 @@ company_profit|Company profit|நிறுவன லாபம்|සමාගම
 company_assets|Company assets|நிறுவன சொத்துகள்|සමාගමේ වත්කම්
 labour_share|Profit share allocated to labour|தொழிலாளர்களுக்கான இலாபப் பங்கு|ශ්‍රමිකයන්ට වෙන් කළ ලාභ කොටස
 owners_profit|Owners' profit|உரிமையாளர்களின் லாபம்|හිමිකරුවන්ගේ ලාභය
+district|District|மாவட்டம்|දිස්ත්‍රික්කය
+area|Area|பகுதி|ප්‍රදේශය
+place|Place|இடம்|ස්ථානය
+location_filter|Filter applications by location|இடத்தின் அடிப்படையில் விண்ணப்பங்களை வடிகட்டவும்|ස්ථානය අනුව අයදුම්පත් පෙරන්න
+location_search_help|Enter a district, area, and/or place to find matching applications. Only administrators can view applicant identities and personal details.|பொருந்தும் விண்ணப்பங்களைக் காண மாவட்டம், பகுதி மற்றும்/அல்லது இடத்தை உள்ளிடவும். விண்ணப்பதாரரின் அடையாளம் மற்றும் தனிப்பட்ட விவரங்களை நிர்வாகிகள் மட்டுமே பார்க்க முடியும்.|ගැළපෙන අයදුම්පත් සොයා දිස්ත්‍රික්කය, ප්‍රදේශය සහ/හෝ ස්ථානය ඇතුළත් කරන්න. අයදුම්කරුවන්ගේ අනන්‍යතා සහ පෞද්ගලික තොරතුරු බැලිය හැක්කේ පරිපාලකයන්ට පමණි.
+filter_results|Filter results|முடிவுகளை வடிகட்டவும்|ප්‍රතිඵල පෙරන්න
+matching_applications|matching applications|பொருந்தும் விண்ணப்பங்கள்|ගැළපෙන අයදුම්පත්
+no_matching_applications|No applications match these location filters yet.|இந்த இட வடிகட்டிகளுக்கு இன்னும் விண்ணப்பங்கள் இல்லை.|මෙම ස්ථාන පෙරහන්වලට ගැළපෙන අයදුම්පත් තවම නැත.

@@ -23,7 +23,7 @@ from django.utils.crypto import constant_time_compare, salted_hmac
 from django.views.decorators.http import require_GET, require_POST, require_http_methods
 
 from .content import CATEGORIES, COUNTERS, FINANCIAL_METRICS, LANGUAGES, ROOT, categories, company, strings
-from .forms import ApplicationForm, MemberForm, RecoveryCodeForm, RecoveryEmailForm
+from .forms import ApplicationForm, MemberForm, RecoveryCodeForm, RecoveryEmailForm, WorkforceSearchForm
 from .models import AccountSetup, Application, Counter, FinancialMetric, LoginAttempt, PasswordResetCode
 
 User = get_user_model()
@@ -319,8 +319,32 @@ def category(request, slug):
     group = next((item for item in categories(request.lang) if item["slug"] == slug), None)
     if group is None:
         raise Http404
-    page = Paginator(visible_applications(request.user).filter(category=slug), 24).get_page(request.GET.get("page"))
-    return screen(request, "category.html", title=group["label"], group=group, page=page)
+    records = Application.objects.filter(category=slug)
+    search_form = WorkforceSearchForm(request.GET if request.GET else None, t=request.t)
+    filters = {}
+    filter_active = False
+    search_is_valid = True
+    if request.GET:
+        search_is_valid = search_form.is_valid()
+        if search_is_valid:
+            for key in ("district", "area", "place"):
+                value = search_form.cleaned_data[key]
+                if value:
+                    filters[f"{key}__iexact"] = value
+                    filter_active = True
+        else:
+            records = records.none()
+    matches = records.filter(**filters)
+    matching_count = matches.count()
+    visible = visible_applications(request.user).filter(category=slug, **filters)
+    if not search_is_valid:
+        visible = visible.none()
+    page = Paginator(visible, 24).get_page(request.GET.get("page"))
+    page_query = request.GET.copy()
+    page_query.pop("page", None)
+    return screen(request, "category.html", title=group["label"], group=group, page=page,
+                  search_form=search_form, matching_count=matching_count, filter_active=filter_active,
+                  page_query=page_query.urlencode())
 
 
 @require_http_methods(["GET", "POST"])
@@ -337,8 +361,12 @@ def apply(request):
         slug = details.pop("category")
         full_name = details.pop("full_name")
         city = details.pop("city")
+        district = details.pop("district")
+        area = details.pop("area")
+        place = details.pop("place")
         Application.objects.create(applicant=request.user, category=slug, full_name=full_name,
-                                   city=city, photo=photo, details=json.loads(json.dumps(details, cls=DjangoJSONEncoder)))
+                                   city=city, district=district, area=area, place=place, photo=photo,
+                                   details=json.loads(json.dumps(details, cls=DjangoJSONEncoder)))
         return redirect("application_submitted")
     return screen(request, "apply.html", title=request.t["apply"], form=form)
 
@@ -358,6 +386,8 @@ def application(request, pk):
     t = request.t
     details = record.details
     rows = [(t[key], details[key]) for key in ("address", "email", "phone1", "phone2") if details.get(key)]
+    rows.extend((t[key], value) for key, value in
+                (("district", record.district), ("area", record.area), ("place", record.place)) if value)
     group = next(group for group in categories(request.lang) if group["slug"] == record.category)
     role_key = details["role"].split(".", 1)[1]
     rows.append((t["role"], group["roles"].get(role_key, role_key)))

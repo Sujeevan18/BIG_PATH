@@ -59,10 +59,25 @@ class RecoveryCodeForm(forms.Form):
     code = forms.RegexField(regex=r"^[0-9]{8}$", max_length=8, min_length=8)
 
 
+class WorkforceSearchForm(forms.Form):
+    district = forms.CharField(max_length=100, required=False)
+    area = forms.CharField(max_length=100, required=False)
+    place = forms.CharField(max_length=100, required=False)
+
+    def __init__(self, *args, t, **kwargs):
+        super().__init__(*args, **kwargs)
+        for key in ("district", "area", "place"):
+            self.fields[key].label = t[key]
+            self.fields[key].widget.attrs.update({"autocomplete": "off", "maxlength": 100})
+
+
 class ApplicationForm(forms.Form):
     full_name = forms.CharField(max_length=160)
     address = forms.CharField(max_length=500, widget=forms.Textarea(attrs={"rows": 2}))
     city = forms.CharField(max_length=100)
+    district = forms.CharField(max_length=100, required=False)
+    area = forms.CharField(max_length=100, required=False)
+    place = forms.CharField(max_length=100, required=False)
     email = forms.EmailField(required=False)
     phone1 = forms.RegexField(r"^\+?[0-9 ()-]{7,24}$", widget=forms.TextInput(attrs={"type": "tel"}))
     phone2 = forms.RegexField(r"^\+?[0-9 ()-]{7,24}$", required=False, widget=forms.TextInput(attrs={"type": "tel"}))

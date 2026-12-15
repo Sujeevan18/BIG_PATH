@@ -14,6 +14,8 @@
       <legend>{{ t.details }}</legend>
       <div class="form-grid">
         {% include 'field.html' with field=form.full_name %}{% include 'field.html' with field=form.city %}
+        {% include 'field.html' with field=form.district %}{% include 'field.html' with field=form.area %}
+        {% include 'field.html' with field=form.place %}
         {% include 'field.html' with field=form.email %}{% include 'field.html' with field=form.phone1 %}
         {% include 'field.html' with field=form.phone2 %}{% include 'field.html' with field=form.photo %}
         {% include 'field.html' with field=form.category %}{% include 'field.html' with field=form.role %}

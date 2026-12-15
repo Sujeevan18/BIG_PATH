@@ -6,6 +6,19 @@
     <h1>{{ group.label }}</h1>
     <a class="button gold" href="{% url 'apply' %}?category={{ group.slug }}">{{ t.apply_action }}</a>
   </div>
+  <section class="panel location-search" aria-labelledby="location-search-title">
+    <h2 id="location-search-title">{{ t.location_filter }}</h2>
+    <p class="muted">{{ t.location_search_help }}</p>
+    <form method="get" class="location-search-form" role="search">
+      <input type="hidden" name="lang" value="{{ lang }}">
+      <div class="location-filters">
+        {% for field in search_form %}<label>{{ field.label }}{{ field }}</label>{% endfor %}
+      </div>
+      <button class="button gold" type="submit">{{ t.filter_results }}</button>
+    </form>
+    <p class="location-result" aria-live="polite"><strong>{{ matching_count }}</strong> {{ t.matching_applications }}</p>
+    {% if filter_active and matching_count == 0 %}<p class="muted">{{ t.no_matching_applications }}</p>{% endif %}
+  </section>
   <div class="two-col">
     <section class="panel">
       <h2>{{ t.roles }}</h2>
