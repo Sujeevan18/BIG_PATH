@@ -67,3 +67,8 @@ Use a production WSGI server and an HTTPS reverse proxy. For example, on Linux u
 The starter uses Django CSRF checks and server-side, expiring sessions, Argon2 password hashing, login and recovery attempt limits, single-use email recovery codes, and server-side account and record permissions. HTTPS cookies are enabled by the production settings. Only administrators can access submitted application details and photographs; members receive a generic submission receipt. New member accounts require a unique recovery email. An administrator can update a member's recovery email and their own from **Administration**; verify the address with its owner before saving it. Two-factor authentication and record retention tools are outside this initial version. Decide who may administer applications and how long to keep applicant records before collecting personal details, photos, or health-related notes.
 
 [Django deployment checklist](https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/)
+
+
+cd "C:\Users\yogar\OneDrive\Desktop\Big Path\big-path-builders\big-path-builders"
+$env:BIGPATH_DEV = "1"
+.\.venv\Scripts\python.exe manage.py runserver
